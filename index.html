@@ -27,7 +27,7 @@
     background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
-    padding-bottom: 40px;
+    padding-bottom: 48px;
   }
   header {
     position: sticky;
@@ -38,7 +38,7 @@
     padding: 14px 16px 0;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
   }
-  .h-inner { max-width: 1120px; margin: 0 auto; }
+  .h-inner { max-width: 1180px; margin: 0 auto; }
   .h-top {
     display: flex;
     flex-wrap: wrap;
@@ -74,7 +74,6 @@
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s ease;
     white-space: nowrap;
   }
   .tab-btn.active {
@@ -83,28 +82,22 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
   main {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 16px auto 0;
     padding: 0 14px;
   }
   .panel { display: none; }
   .panel.active { display: block; }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (min-width: 768px) {
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
     .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .h-title { font-size: 21px; }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 1060px) {
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
   }
   .card {
@@ -133,17 +126,17 @@
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 7px;
+    margin-bottom: 10px;
     align-items: center;
   }
   .f-btn {
     border: 1px solid #cbd5e1;
     background: #fff;
     color: #334155;
-    padding: 7px 12px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -152,13 +145,23 @@
     color: #fff;
     border-color: var(--brand);
   }
+  .f-btn.sos {
+    background: #fff7ed;
+    border-color: #fb923c;
+    color: #9a3412;
+  }
+  .f-btn.sos.active {
+    background: #ea580c;
+    border-color: #ea580c;
+    color: #fff;
+  }
   .search-input {
     width: 100%;
     padding: 10px 14px;
     border-radius: 12px;
     border: 1px solid #cbd5e1;
     font-size: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     background: #fff;
   }
   .rest-card {
@@ -172,35 +175,33 @@
   }
   .rest-img {
     width: 100%;
-    height: 190px;
+    height: 175px;
     object-fit: cover;
     display: block;
     background: #e2e8f0;
   }
   .rest-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
   .rest-zone {
     display: inline-block;
     background: var(--brand-light);
     color: #115e59;
     font-size: 11px;
     font-weight: 700;
-    padding: 3px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
-    margin-bottom: 6px;
   }
-  .rest-name { font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+  .tier-super { background: #dcfce7; color: #166534; }
+  .tier-mid { background: #fef9c3; color: #854d0e; }
+  .price-pill { background: #f1f5f9; color: #334155; }
+  .rest-name { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; }
   .rest-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
-  .dish-box {
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 12.5px;
-    margin-bottom: 8px;
-  }
+  .dish-box { border-radius: 10px; padding: 8px 10px; font-size: 12.5px; margin-bottom: 7px; }
   .dish-good { background: var(--green-bg); color: #14532d; }
   .dish-avoid { background: var(--red-bg); color: #7f1d1d; }
   .dish-box ul { margin: 4px 0 0; padding-left: 16px; }
   .sauce-tip {
-    font-size: 12.5px;
+    font-size: 12px;
     background: #fffbeb;
     border: 1px solid #fde68a;
     color: #78350f;
@@ -215,12 +216,20 @@
     background: #0f766e;
     color: #fff;
     text-decoration: none;
-    padding: 9px 12px;
+    padding: 8px 12px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
   }
   .img-full { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
+  .mp-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mp-card img { width: 100%; height: 145px; object-fit: cover; display: block; }
+  .mp-cap { padding: 8px 10px; font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.35; }
   .pill-dot {
     display: inline-flex;
     align-items: center;
@@ -253,34 +262,23 @@
     font-size: 13px;
   }
   .meal-row:first-of-type { border-top: none; }
-  .chk-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    background: #f8fafc;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    margin-bottom: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .chk-item input { width: 19px; height: 19px; accent-color: #0f766e; }
   .stat-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
-  .stat-box {
-    border-radius: 12px;
-    padding: 10px 6px;
-    text-align: center;
-    font-weight: 800;
-  }
+  .stat-box { border-radius: 12px; padding: 10px 6px; text-align: center; font-weight: 800; }
   .stat-num { font-size: 20px; display: block; }
   .stat-lbl { font-size: 11px; }
+  .ratio-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e2e8f0;
+    margin-bottom: 10px;
+  }
   table.clean { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.clean th, table.clean td { padding: 8px; border: 1px solid var(--border); text-align: left; }
   table.clean th { background: #f8fafc; }
@@ -294,17 +292,17 @@
       <div class="h-badge">1m60 • 64kg → 50kg • Gọn Đùi, Bắp Tay &amp; Eo</div>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('diet', this)">🥗 Chế Độ Ăn</button>
-      <button class="tab-btn" onclick="showTab('eatout', this)">📍 Quán Ăn Ngoài</button>
-      <button class="tab-btn" onclick="showTab('menu7', this)">📅 Thực Đơn 7 Ngày</button>
+      <button class="tab-btn active" onclick="showTab('diet', this)">🥗 Chia Đĩa &amp; Bát</button>
+      <button class="tab-btn" onclick="showTab('eatout', this)">📍 Quán Ăn Ngoài (<span id="rest-count-tab">52</span>)</button>
+      <button class="tab-btn" onclick="showTab('menu7', this)">📅 Thực Đơn &amp; 20 Ảnh Mẫu</button>
       <button class="tab-btn" onclick="showTab('schedule', this)">🏋️‍♀️ Lịch Tập</button>
-      <button class="tab-btn" onclick="showTab('tracker', this)">✅ Nhật Ký &amp; Tick</button>
+      <button class="tab-btn" onclick="showTab('tracker', this)">📊 Nhật Ký Locket</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- TAB 1: DIET & HAND PORTIONS -->
+  <!-- TAB 1: PLATE & BOWL PORTIONS + LAZY COOKING + DRINKS -->
   <section id="tab-diet" class="panel active">
     <div class="kpi-row">
       <div class="kpi"><div class="kpi-val">1.350–1.500</div><div class="kpi-lbl">Kcal / ngày</div></div>
@@ -314,51 +312,87 @@
 
     <div class="grid-2">
       <div class="card">
-        <h3>📸 Quy Tắc Chia Đĩa &amp; Đo Bằng Bàn Tay</h3>
-        <p style="font-size:13px;color:var(--muted);margin-top:0;">Không cần cân tiểu ly — chỉ cần nhìn đĩa ăn và bàn tay:</p>
-        <img src="assets/high_protein_meal_guide.jpg" class="img-full" alt="Chia đĩa ăn giảm mỡ ưu tiên đạm">
+        <h3>🍽️ Quy Tắc Chia Đĩa &amp; Chén/Bát (Không Cần Cân Tiểu Ly)</h3>
+        <img src="assets/plate_bowl_only_guide.jpg" class="img-full" style="margin-bottom:12px;" alt="Chia đĩa và chén bát giảm mỡ">
+        <table class="clean">
+          <thead><tr><th>Nhóm chất</th><th>Định lượng theo Đĩa / Chén Bát</th><th>Số phần/ngày</th></tr></thead>
+          <tbody>
+            <tr><td><b>🥩 Đạm</b> *(Ưu tiên #1)*</td><td><b>1 bát con</b> thịt/cá/tôm (~100–120g) <b>hoặc 2–3 trứng</b></td><td>3–4 bữa</td></tr>
+            <tr><td><b>🥦 Rau xanh</b></td><td><b>1/2 Đĩa lớn</b> rau luộc/xà lách + <b>1 bát canh thanh</b></td><td>2–3+ bữa</td></tr>
+            <tr><td><b>🍚 Tinh bột chậm</b></td><td><b>1/2 – 2/3 chén/bát con</b> cơm lứt <b>hoặc 1 củ khoai vừa</b></td><td>2 bữa (Trưa &amp; Trước tập)</td></tr>
+            <tr><td><b>🧈 Dầu mỡ / Sốt</b></td><td><b>Tối đa 1–2 thìa nhỏ</b> (bỏ sốt bơ, phô mai, mayo)</td><td>Càng ít càng tốt</td></tr>
+          </tbody>
+        </table>
       </div>
+
       <div class="card">
-        <h3>🥩 Nguyên Tắc Ăn Uống Dễ Giảm Mỡ Nhất</h3>
+        <h3>⚡ Note Chế Biến Siêu Nhanh Cho Người Lười (10–15 Phút)</h3>
         <ul style="font-size:13.5px;padding-left:18px;margin:0 0 14px;">
-          <li><b>Ưu tiên nhiều đạm:</b> 3–4 lòng bàn tay thịt/cá/tôm hoặc đổi sang <b>2–3 trứng luộc, đậu hũ</b> để không bị đầy bụng thịt.</li>
-          <li><b>Rau ăn trước tiên:</b> 2–3 đĩa rau xanh/ngày giúp no nhanh và giảm hấp thu mỡ.</li>
-          <li><b>Tinh bột thông minh:</b> Tập trung vào bữa trưa &amp; trước tập 1h (1 quả chuối / 1 khoai nhỏ). Tối giảm tinh bột, ăn nhạt, bỏ sốt bơ phô mai.</li>
-          <li><b>Chia nhỏ 4–5 bữa:</b> Nếu ăn nhiều 1 bữa bị tức bụng, chia nhỏ ra ăn nhẹ buổi chiều để tối đỡ thèm ăn bù.</li>
+          <li><b>Mẹo Luộc 1 Nồi Duy Nhất:</b> Đun 1 nồi nước sôi → thả trứng vào luộc 7 phút → vớt ra → thả tiếp súp lơ/cải/cà rốt vào chần 3 phút → <b>xong 1 bữa, chỉ rửa đúng 1 cái nồi!</b></li>
+          <li><b>Mẹo Nồi Chiên Không Dầu:</b> Mua sẵn ức gà ướp chút muối tiêu tỏi bỏ nồi chiên <code>180°C trong 12 phút</code> (nướng luôn 2–3 miếng cất tủ mát ăn dần 2 ngày).</li>
+          <li><b>Rau khỏi cần nấu:</b> Dưa chuột, cà chua bi, xà lách rửa sạch ăn sống ngay.</li>
+          <li><b>Đỡ đầy bụng thịt:</b> Chia nhỏ 4–5 bữa, thay bớt thịt bằng <b>trứng luộc, tôm hấp, đậu hũ trắng, cá</b>.</li>
         </ul>
-        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;">
-          <h4 style="margin:0 0 6px;color:#166534;">🍎 Bữa Phụ &amp; Hoa Quả Ít Ngọt</h4>
-          <img src="assets/r_fruit_lowcal.jpg" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px;" alt="Hoa quả ít calo">
-          <div style="font-size:13px;color:#14532d;">
-            <b>Nên ăn buổi chiều (16h):</b> Ổi, táo, bưởi, thanh long, dưa chuột, cóc xanh, hoặc 1 quả chuối trước buổi tập.<br>
-            <b>Hạn chế:</b> Sầu riêng, xoài chín quá ngọt, mít, trà sữa, bánh ngọt.
-          </div>
+
+        <h3 style="margin-top:10px;">🧋 Bảng Calo Đồ Uống (Tránh Bẫy Calo Ẩn)</h3>
+        <table class="clean" style="margin-bottom:12px;">
+          <thead><tr><th>Đồ uống</th><th>Calo ước lượng</th><th>Khuyên dùng</th></tr></thead>
+          <tbody>
+            <tr><td>Nước lọc / Trà đá / Americano 0đ / Coca Zero</td><td><b>0 – 15 kcal</b></td><td>🟢 Uống thoải mái</td></tr>
+            <tr><td>Trà đào / Trà vải ít đường / Sữa hạt 0đ</td><td><b>70 – 100 kcal</b></td><td>🟡 Tối đa 1 ly ban ngày</td></tr>
+            <tr><td>Trà sữa full topping / Cà phê sữa đá béo</td><td><b>350 – 500 kcal</b></td><td>🔴 Né (bằng 1 bữa ăn!)</td></tr>
+          </tbody>
+        </table>
+
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;">
+          <b style="color:#166534;">🍎 Hoa quả ít ngọt (Bữa phụ 16h):</b> Ổi, táo, bưởi, thanh long, cóc xanh, dưa chuột (hoặc 1 chuối trước tập). Tránh sầu riêng, mít, xoài chín quá ngọt.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: EAT OUT RESTAURANTS -->
+  <!-- TAB 2: 52 RESTAURANTS & DISHES -->
   <section id="tab-eatout" class="panel">
     <div class="card" style="margin-bottom:14px;">
-      <h2 style="font-size:17px;">📍 Bản Đồ Quán Ăn Ngoài Healthy &amp; Cách Gọi Món (Quanh Smart City – Mỹ Đình – Cầu Giấy)</h2>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Đi ăn với bạn trai hay đặt ship về nhà đều có sẵn lựa chọn ngon, đủ đạm mà không lo phá cân:</p>
-      <input type="text" id="rest-search" class="search-input" placeholder="🔍 Tìm tên quán hoặc món (VD: cá hồi, lẩu hấp, ức gà, Vincom, Mỹ Đình)..." oninput="renderRestaurants()">
+      <h2 style="font-size:17px;">📍 50+ Quán Ăn Ngoài &amp; Món Gọi Thông Minh (Rẻ → Trung → Đắt)</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Chỉ lọc các quán <b>🌟 Siêu Healthy</b> &amp; <b>🟡 Tầm Trung</b> (đã loại bỏ đồ ăn rác):</p>
+      <input type="text" id="rest-search" class="search-input" placeholder="🔍 Tìm tên quán, món ăn hoặc quận (VD: cá hồi, phở, lẩu, Vincom, Cầu Giấy, Mỹ Đình)..." oninput="renderRestaurants()">
+
       <div class="filter-bar">
-        <button class="f-btn active" onclick="setRestFilter('all', this)">Tất cả</button>
-        <button class="f-btn" onclick="setRestFilter('smart-city', this)">🏠 Nội khu &amp; Cổng Smart City</button>
-        <button class="f-btn" onclick="setRestFilter('vincom-date', this)">💑 Đi ăn với ny (Vincom)</button>
-        <button class="f-btn" onclick="setRestFilter('mydinh-caugiay', this)">🛵 Mỹ Đình • Mễ Trì • Cầu Giấy</button>
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Khẩn cấp:</span>
+        <button class="f-btn sos" onclick="toggleSos('đói khuya', this)">🔥 Đói khuya quá!</button>
+        <button class="f-btn sos" onclick="toggleSos('đi với ny', this)">💑 Đang đi ăn với ny!</button>
+        <button class="f-btn sos" onclick="toggleSos('lười nấu', this)">😴 Mệt lười nấu!</button>
       </div>
+
+      <div class="filter-bar">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Khu vực:</span>
+        <button class="f-btn active" onclick="setRestFilter('zone', 'all', this)">Tất cả</button>
+        <button class="f-btn" onclick="setRestFilter('zone', 'smart-city', this)">🏠 Smart City &amp; Tây Mỗ</button>
+        <button class="f-btn" onclick="setRestFilter('zone', 'vincom-date', this)">🛍️ Vincom Smart City</button>
+        <button class="f-btn" onclick="setRestFilter('zone', 'mydinh-caugiay', this)">🛵 Mỹ Đình • Cầu Giấy</button>
+        <button class="f-btn" onclick="setRestFilter('zone', 'hanoi-top', this)">🏙️ Nội thành HN</button>
+        <button class="f-btn" onclick="setRestFilter('zone', 'viet-common', this)">🍜 Món Việt Phổ Thông</button>
+      </div>
+
+      <div class="filter-bar">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Giá &amp; Độ chuẩn:</span>
+        <button class="f-btn active" onclick="setRestFilter('price', 'all', this)">Mọi giá</button>
+        <button class="f-btn" onclick="setRestFilter('price', 'cheap', this)">💸 Rẻ (&lt;60k)</button>
+        <button class="f-btn" onclick="setRestFilter('price', 'mid', this)">💵 Trung (60–150k)</button>
+        <button class="f-btn" onclick="setRestFilter('price', 'high', this)">🥂 Hẹn hò (&gt;150k)</button>
+        <button class="f-btn" onclick="setRestFilter('health', 'super', this)">🌟 Chỉ Siêu Healthy</button>
+      </div>
+      <div id="rest-showing" style="font-size:12.5px;font-weight:700;color:var(--brand);"></div>
     </div>
     <div id="rest-grid" class="grid-3"></div>
   </section>
 
-  <!-- TAB 3: 7-DAY MENU & LATE NIGHT SNACKS -->
+  <!-- TAB 3: 7-DAY MENU & 20 MEAL PREP PHOTOS -->
   <section id="tab-menu7" class="panel">
-    <div class="grid-2">
+    <div class="grid-2" style="margin-bottom:14px;">
       <div class="card">
-        <h3>📅 Thực Đơn Mẫu 7 Ngày (Ưu Tiên Đạm)</h3>
+        <h3>📅 Thực Đơn Mẫu 7 Ngày (Ưu Tiên Đạm • Đĩa &amp; Chén)</h3>
         <img src="assets/menu_7days_mobile.png" class="img-full" alt="Thực đơn 7 ngày">
       </div>
       <div class="card">
@@ -366,45 +400,51 @@
         <img src="assets/snacks_late_night_mobile.png" class="img-full" alt="Món cứu đói đêm">
       </div>
     </div>
+    <div class="card">
+      <h3>🍱 20 Ảnh Mẫu Hộp Cơm &amp; Đĩa Ăn Tham Khảo (Nhìn Là Xếp Theo Được Ngay)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Chủ yếu luộc, hấp, áp chảo không dầu — chuẩn tỷ lệ 1/2 rau + đạm nạc + ít tinh bột chậm:</p>
+      <div id="mealprep-grid" class="grid-4"></div>
+    </div>
   </section>
 
   <!-- TAB 4: WORKOUT SCHEDULE -->
   <section id="tab-schedule" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h3>🏋️‍♀️ Lịch Tập Cách Ngày Linh Hoạt (PT ↔ Cardio/Bơi)</h3>
-        <p style="font-size:13px;color:var(--muted);">Lịch xoay vòng theo ngày rảnh — nếu bận job đột xuất chỉ cần dời sang hôm sau, không sợ lệch nhịp:</p>
+        <h3>🏋️‍♀️ Lịch Tập Cách Ngày: Thân Dưới • Thân Trên • Toàn Thân</h3>
+        <p style="font-size:13px;color:var(--muted);">Tập tạ vào buổi tối (khoảng <b>20:00</b>) cách ngày để cơ kịp hồi phục và đốt mỡ hiệu quả nhất:</p>
         <table class="clean">
           <thead>
-            <tr><th>Nhịp ngày</th><th>Hoạt động chính</th><th>Mục tiêu</th></tr>
+            <tr><th>Buổi tập</th><th>Nhóm cơ trọng tâm</th><th>Lưu ý thực hiện</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>Ngày A</b></td><td>Tập tạ cùng PT (tầm 20:00)</td><td>Siết Mông – Đùi – Lưng – Tay sau</td></tr>
-            <tr><td><b>Ngày B</b></td><td>Tự Cardio nhẹ hoặc Bơi tầng 20</td><td>Đi bộ dốc 30–40p / Đạp xe / Bơi 30–40p</td></tr>
-            <tr><td><b>Ngày C</b></td><td>Tập tạ cùng PT (tầm 20:00)</td><td>Xoay vòng nhóm cơ khác (cách 48h hồi cơ)</td></tr>
-            <tr><td><b>Mỗi ngày</b></td><td>Vận động nền (NEAT)</td><td>Duy trì <b>5.000 – 10.000 bước/ngày</b></td></tr>
+            <tr><td><b>Buổi A: Thân Dưới</b></td><td>Mông (Glutes), Đùi sau, Đùi trước</td><td>Ưu tiên bài siết gọn đùi &amp; nâng mông (bỏ bắp chuối)</td></tr>
+            <tr><td><b>Ngày Xen Kẽ</b></td><td>Tự Cardio / Bơi tầng 20</td><td>Đi bộ dốc 30–40p / Đạp xe / Bơi + đủ <b>5k–10k bước</b></td></tr>
+            <tr><td><b>Buổi B: Thân Trên</b></td><td>Lưng – Xô, Tay sau, Vai nhẹ</td><td>Giúp lưng thon mở vai tạo eo chữ S, siết hết nhão bắp tay sau</td></tr>
+            <tr><td><b>Ngày Xen Kẽ</b></td><td>Tự Cardio / Bơi tầng 20</td><td>Hồi phục nhẹ nhàng, giữ nhịp đốt calo nền</td></tr>
+            <tr><td><b>Buổi C: Toàn Thân</b></td><td>Full Body + Boxing / Core</td><td>Đốt calo mạnh toàn thân, siết bụng phẳng (Plank/Vacuum)</td></tr>
           </tbody>
         </table>
       </div>
       <div class="card">
-        <h3>📏 Lịch Cân &amp; Đo Số Đo Chuẩn (Tránh Stress Cân Nặng)</h3>
+        <h3>⏰ Lưu Ý Tập Tối (20:00) &amp; Lịch Đo Tiến Độ</h3>
         <ul style="font-size:13.5px;padding-left:18px;margin:0;">
-          <li><b>Cân nặng (1 tuần/lần):</b> Sáng Chủ Nhật ngay sau khi ngủ dậy, đi vệ sinh xong, chưa ăn uống. Không cân hằng ngày vì nước/đến kỳ làm cân dao động 0.5–1kg.</li>
-          <li><b>Đo 5 vòng + Chụp ảnh (2 tuần/lần):</b> Đo Eo nhỏ nhất, Bụng ngang rốn, Mông nở nhất, Đùi và Bắp tay + chụp 1 tấm cùng bộ đồ &amp; ánh sáng để so sánh độ gọn.</li>
-          <li><b>Trước buổi tập tối (`19:00`):</b> Bắt buộc ăn nhẹ 1 quả chuối hoặc 1 củ khoai nhỏ để đủ lực đẩy tạ, tránh tụt đường huyết.</li>
-          <li><b>Bơi mùa đông:</b> Nếu bơi bể tầng 20 những hôm có gió lạnh, chuẩn bị đồ bơi giữ nhiệt dài tay để tránh cảm lạnh.</li>
+          <li><b>19:00 (Trước tập 1 tiếng):</b> Bắt buộc ăn nhẹ <b>1 quả chuối hoặc 1 củ khoai nhỏ</b> để đẩy tạ khỏe, không bị hoa mắt tụt đường.</li>
+          <li><b>Sau buổi tập tối (~21:00):</b> Ăn nhẹ <b>đạm nạc + rau luộc</b> (ức gà/trứng/tôm/cá + súp lơ/dưa chuột), hạn chế cơm/đồ chiên/mặn để ngủ ngon và không tích nước.</li>
+          <li><b>Bơi mùa đông (Tầng 20):</b> Mặc đồ bơi giữ nhiệt dài tay nếu trời có gió lạnh.</li>
+          <li><b>Cân &amp; Đo chuẩn:</b> Cân <b>1 tuần/lần (sáng Chủ Nhật mới dậy)</b>; đo <b>5 vòng + chụp ảnh 2 tuần/lần</b> để theo dõi sát tiến độ về <b>50 kg</b>.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- TAB 5: LOCKET SCORE HISTORY & DAILY CHECKLIST -->
+  <!-- TAB 5: AUTO LOCKET TRACKER (AI-UPDATED) -->
   <section id="tab-tracker" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h3>📊 Nhật Ký Bữa Ăn Locket (Xanh • Vàng • Đỏ • Trắng)</h3>
+        <h3>📊 Nhật Ký Ăn Uống Locket (Tự Động Chấm Lúc 21:00 Hằng Ngày)</h3>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
-          Cập nhật tự động lúc 21:00 hằng ngày (tính từ 24/11 • Ngày 3 bữa chính + hoa quả):
+          Tổng hợp tự động từ ảnh Locket của chị để cuối tuần nhìn lại tỷ lệ ăn Xanh vs Đỏ:
           <b id="locket-updated"></b>
         </p>
         <div class="filter-bar">
@@ -414,6 +454,7 @@
           <button class="f-btn" onclick="setScoreWindow(999, this)">Tất cả</button>
         </div>
         <div class="stat-grid" id="score-stats"></div>
+        <div class="ratio-bar" id="score-bar"></div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
           🟢 Chuẩn Healthy &nbsp;•&nbsp; 🟡 Tạm ổn &nbsp;•&nbsp; 🔴 Ăn bậy/muộn &nbsp;•&nbsp; ⚪ Chưa up Locket
         </div>
@@ -421,25 +462,33 @@
       </div>
 
       <div class="card">
-        <h3>✅ Tick Mục Tiêu Hôm Nay (Tự Lưu Trên Máy)</h3>
-        <p style="font-size:13px;color:var(--muted);margin-top:0;">Chị tích chọn mỗi tối trước khi đi ngủ — dữ liệu tự lưu trên trình duyệt của chị:</p>
-        <div id="daily-checklist"></div>
-        <div style="margin-top:14px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <label for="client-self-note" style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">📝 Ghi chú riêng hôm nay (cân nặng, cảm giác cơ thể):</label>
-          <textarea id="client-self-note" rows="3" placeholder="VD: Hôm nay ăn đủ đạm, đi được 8.200 bước..." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;"></textarea>
-          <div id="client-note-saved" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
-        </div>
+        <h3>📉 Tiến Độ Cân Nặng &amp; Mục Tiêu 50 kg</h3>
+        <div id="weight-progress" style="margin-bottom:14px;"></div>
+        <h3>📌 Quy Tắc Chấm Điểm Bữa Ăn</h3>
+        <ul style="font-size:13px;padding-left:18px;margin:0;line-height:1.6;">
+          <li><b>🟢 Xanh:</b> Đủ đạm nạc, nhiều rau xanh, chế biến luộc/hấp/áp chảo ít dầu, ăn đúng giờ.</li>
+          <li><b>🟡 Vàng:</b> Tạm ổn (hơi ít rau, hơi mặn hoặc có chút tinh bột nhưng kiểm soát được).</li>
+          <li><b>🔴 Đỏ:</b> Đồ chiên rán, bơ phô mai, trà sữa nhiều đường, hoặc ăn muộn sau 21h.</li>
+          <li><b>⚪ Trắng:</b> Bữa chưa chụp ảnh lên Locket (hoặc nhịn sáng).</li>
+        </ul>
       </div>
     </div>
   </section>
 </main>
 
 <script>
-const RESTAURANTS = [{"id": "tiem-may-gs1", "name": "Tiệm Mây - Cơm Gạo Lứt & Salad", "zone": "smart-city", "zone_label": "Nội khu Smart City", "address": "Tòa GS1, Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm, Hà Nội", "distance": "~500m từ Lumiere (đi bộ / ship 5 phút)", "price_range": "55.000đ – 85.000đ", "image": "assets/01_ga_ap_chao_rau.jpg", "maps_query": "Tiem May Com Gao Lut GS1 Vinhomes Smart City", "good_dishes": ["Cơm gạo lứt ức gà áp chảo", "Salad gà nướng / trứng luộc", "Sữa hạt không đường (ít béo)"], "avoid_dishes": ["Trà sữa / đồ uống nhiều đường", "Các món chiên giòn / rưới đẫm sốt mayonnaise"], "sauce_tip": "Xin để sốt riêng, chỉ chấm nhẹ hoặc chan 1/2 gói sốt."}, {"id": "mr-eco-cau-coc", "name": "Mr.Eco Cơm Gạo Lứt & Salad Healthy", "zone": "smart-city", "zone_label": "Sát cổng Smart City", "address": "Số 72–74 Ngõ 67 Đường Cầu Cốc, Tây Mỗ, Nam Từ Liêm, Hà Nội", "distance": "~1.2km từ Lumiere (ship 8–10 phút)", "price_range": "50.000đ – 95.000đ", "image": "assets/03_trung_salad_bo.jpg", "maps_query": "Mr Eco Com Gao Lut 72 Ngo 67 Cau Coc Tay Mo", "good_dishes": ["Salad bò áp chảo / Salad cá hồi xông khói", "Cơm gạo lứt ức gà xé / áp chảo", "Salad organic giảm cân"], "avoid_dishes": ["Đùi gà chiên / sốt kem béo", "Bún trộn thêm nhiều tóp mỡ/đậu phộng"], "sauce_tip": "Ưu tiên sốt dầu giấm hoặc chanh leo ít ngọt, bỏ qua sốt phô mai."}, {"id": "long-wang-vincom", "name": "Long Wang - Lẩu Hấp Thủy Nhiệt", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 1, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere (đi bộ / xe 3 phút)", "price_range": "250.000đ – 380.000đ/người", "image": "assets/r_hotpot_steamed.jpg", "maps_query": "Long Wang Vincom Mega Mall Smart City", "good_dishes": ["Tôm sú, mực, cá phi lê hấp thủy nhiệt (0 dầu mỡ)", "Thịt bò thăn hấp + rau cải, nấm các loại", "Cháo hải sản dưới đáy nồi ăn nhẹ 1/2 bát"], "avoid_dishes": ["Há cảo chiên / bánh bao chiên", "Chấm quá nhiều sốt sa tế dầu hoặc ăn khuya quá muộn"], "sauce_tip": "Pha nước chấm xì dầu + chanh + ớt + tỏi, hạn chế sốt vừng béo."}, {"id": "hachidori-vincom", "name": "Hachidori - Ẩm Thực Nhật Bản", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere", "price_range": "180.000đ – 350.000đ/người", "image": "assets/r_sashimi.jpg", "maps_query": "Hachidori Vincom Mega Mall Smart City", "good_dishes": ["Sashimi cá hồi, cá ngừ tươi (siêu giàu đạm & Omega-3)", "Salad rong biển / Salad cá hồi tươi", "Lẩu Nhật thanh (nhúng thịt bò nạc & nấm rau)"], "avoid_dishes": ["Tempura chiên giòn / Gà chiên Karaage", "Sushi cuộn rưới đẫm sốt mayo béo hoặc cơm lươn nhiều cơm"], "sauce_tip": "Chấm nước tương Nhật + wasabi, tránh sốt mayonnaise cay."}, {"id": "thai-market-express", "name": "Thai Market / Thai Express (Vincom)", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 1 (Thai Market) & Tầng 3 (Thai Express), Vincom Smart City", "distance": "~800m từ Lumiere", "price_range": "150.000đ – 280.000đ/người", "image": "assets/r_thai_salad.jpg", "maps_query": "Thai Market Vincom Mega Mall Smart City", "good_dishes": ["Gỏi cá hồi Thái / Gỏi miến hải sản (gọi ít đường)", "Tháp sườn cay thanh (lọc ăn phần thịt nạc)", "Rau cải xào ít dầu + Tôm hấp/nướng"], "avoid_dishes": ["Pad Thai nhiều dầu & đường, Cơm chiên dứa", "Cà ri xanh/đỏ nước cốt dừa béo, Trà sữa Thái"], "sauce_tip": "Ăn tối ở đây nhớ không gọi thêm cơm trắng, nước canh sườn uống vừa phải để đỡ mặn."}, {"id": "king-bbq-guigui", "name": "King BBQ / Gui Gui / Jeonbok (Nướng Hàn)", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere", "price_range": "250.000đ – 420.000đ/người", "image": "assets/r_bbq_lean.jpg", "maps_query": "King BBQ Vincom Mega Mall Smart City", "good_dishes": ["Thăn bò, nạc vai bò nướng không sốt ngọt", "Tôm, mực nướng + cuốn thật nhiều xà lách, lá kê nhíp, kim chi", "Dưa chuột, panchan rau củ ăn trước cho nhanh no"], "avoid_dishes": ["Ba chỉ heo mỡ, nầm nướng chảo bơ/phô mai chảy", "Cơm trộn bibimbap, tokbokki, nước ngọt có gas"], "sauce_tip": "Gọi Coca Zero / trà đá; chấm muối tiêu chanh hoặc ít ssamjang thay vì sốt phô mai."}, {"id": "kombo-vincom", "name": "Cơm Niêu KOMBO (Khi đi ăn cùng bạn/gia đình)", "zone": "vincom-date", "zone_label": "Vincom Smart City", "address": "Tầng L3, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere", "price_range": "80.000đ – 140.000đ/người", "image": "assets/02_uc_ga_bong_cai.jpg", "maps_query": "Kombo Vincom Mega Mall Smart City", "good_dishes": ["Salad gà sốt chanh leo / Salad nhiệt đới", "Thịt bò / gà sốt tiêu đen (ăn kèm nhiều rau, chỉ ăn 1/2 phần cơm cháy)"], "avoid_dishes": ["Ăn hết 1 niêu cơm cháy giòn ngập dầu + thịt sốt ngọt"], "sauce_tip": "Chủ động để lại 1/2 phần cơm niêu, gọi thêm 1 đĩa salad ăn trước."}, {"id": "bread-factory-skylake", "name": "Bread Factory Skylake (Poke Bowl)", "zone": "mydinh-caugiay", "zone_label": "Mỹ Đình • Ship 15–20p", "address": "Tòa Vinhomes Skylake, Phạm Hùng, Mỹ Đình, Nam Từ Liêm", "distance": "~5.5km từ Lumiere (15p qua Đại lộ Thăng Long)", "price_range": "95.000đ – 160.000đ", "image": "assets/r_poke_bowl.jpg", "maps_query": "Bread Factory Vinhomes Skylake Pham Hung", "good_dishes": ["Poke Bowl cá hồi / cá ngừ tươi + rau củ", "Salad ức gà + trứng + bánh mì nguyên cám ít bơ"], "avoid_dishes": ["Bánh ngọt kem bơ, croissant nhiều bơ đường"], "sauce_tip": "Chọn đế 1/2 salad + 1/2 gạo lứt (hoặc full salad vào buổi tối)."}, {"id": "eatclean-do-duc-duc", "name": "Cơm Gạo Lứt Eatclean & Healthy Nam Từ Liêm", "zone": "mydinh-caugiay", "zone_label": "Mễ Trì • Ship 15p", "address": "82 Ngõ 32 Đỗ Đức Dục, Mễ Trì, Nam Từ Liêm, Hà Nội", "distance": "~4.5km từ Lumiere", "price_range": "45.000đ – 75.000đ", "image": "assets/06_com_gao_lut_ga.jpg", "maps_query": "82 Ngo 32 Do Duc Duc Me Tri Nam Tu Liem", "good_dishes": ["Suất cơm gạo lứt ức gà áp chảo + rau luộc", "Thịt bò/thịt nạc luộc + củ quả hấp"], "avoid_dishes": ["Món chiên rán hoặc gọi thêm cơm trắng"], "sauce_tip": "Dùng kèm muối vừng ít hoặc nước mắm tỏi ớt nhạt."}, {"id": "bep-nha-bul", "name": "Bếp Nhà Bul – Cơm Lứt, Bún Lứt & Salad", "zone": "mydinh-caugiay", "zone_label": "Cầu Giấy • Ship 20–25p", "address": "Số 11 Ngách 260/69 Cầu Giấy (hoặc Ngõ 32 Chùa Hà), Cầu Giấy", "distance": "~8km từ Lumiere", "price_range": "55.000đ – 89.000đ", "image": "assets/r_wrap_chicken.jpg", "maps_query": "Bep Nha Bul 260 Cau Giay Ha Noi", "good_dishes": ["Bún gạo lứt trộn ức gà / bò + rau sống", "Cơm gạo lứt ức gà nướng tiêu đen / sốt teriyaki nhạt", "Salad gà xé rau tươi"], "avoid_dishes": ["Đồ ăn vặt ngọt kèm theo đơn"], "sauce_tip": "Món bún lứt trộn rất dễ ăn vào hôm chán cơm, nhớ xin ít sốt."}, {"id": "cela-healthy", "name": "Cela Healthy Fastfood (Chuỗi nổi tiếng Threads)", "zone": "mydinh-caugiay", "zone_label": "Thanh Xuân / Đống Đa • Ship 20–25p", "address": "71 Ngụy Như Kon Tum, Thanh Xuân & 32 Thái Thịnh, Đống Đa", "distance": "~7.5km từ Lumiere", "price_range": "65.000đ – 115.000đ", "image": "assets/r_wrap_chicken.jpg", "maps_query": "Cela Healthy Fastfood 71 Nguy Nhu Kon Tum", "good_dishes": ["Pomelo Chicken Wrap (cuộn ức gà bưởi)", "Cela Signature Salad (có bơ tươi, trứng cút lòng đào)", "Cơm gạo lứt có tính sẵn bảng Calo"], "avoid_dishes": ["Gọi thêm quá nhiều bánh chuối / đồ tráng miệng ngọt"], "sauce_tip": "Thương hiệu có bảng calo sẵn từng món — rất tiện để giữ mức 350–450 kcal/bữa."}];
+const RESTAURANTS = [{"id": "tiem-may-gs1", "name": "Tiệm Mây - Cơm Gạo Lứt & Salad", "zone": "smart-city", "zone_label": "Nội khu Smart City", "price_tier": "mid", "price_range": "55.000đ – 85.000đ", "health_tier": "super", "tags": ["lười nấu", "healthy"], "address": "Tòa GS1, Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~500m từ Lumiere", "image": "assets/mealprep/mp10_com_gao_lut_ga.jpg", "maps_query": "Tiem May Com Gao Lut GS1 Vinhomes Smart City", "good_dishes": ["Cơm gạo lứt ức gà áp chảo", "Salad gà nướng / trứng luộc", "Sữa hạt không đường"], "avoid_dishes": ["Trà sữa / đồ uống nhiều đường", "Đồ chiên giòn ngập sốt mayo"], "sauce_tip": "Xin để sốt riêng, chỉ chan 1/2 gói."}, {"id": "mr-eco-cau-coc", "name": "Mr.Eco Cơm Gạo Lứt & Salad Healthy", "zone": "smart-city", "zone_label": "Sát cổng Smart City", "price_tier": "mid", "price_range": "50.000đ – 95.000đ", "health_tier": "super", "tags": ["lười nấu", "healthy"], "address": "72–74 Ngõ 67 Đường Cầu Cốc, Tây Mỗ, Nam Từ Liêm", "distance": "~1.2km từ Lumiere", "image": "assets/mealprep/mp03_salad_bo_khoai.jpg", "maps_query": "Mr Eco Com Gao Lut 72 Ngo 67 Cau Coc Tay Mo", "good_dishes": ["Salad bò áp chảo / Cá hồi xông khói", "Cơm gạo lứt ức gà xé / áp chảo", "Salad organic giảm cân"], "avoid_dishes": ["Đùi gà chiên / sốt kem béo", "Bún trộn nhiều tóp mỡ"], "sauce_tip": "Chọn sốt dầu giấm hoặc chanh leo, né sốt phô mai."}, {"id": "long-wang-vincom", "name": "Long Wang - Lẩu Hấp Thủy Nhiệt", "zone": "vincom-date", "zone_label": "Hẹn hò • Vincom Smart City", "price_tier": "high", "price_range": "250.000đ – 380.000đ", "health_tier": "super", "tags": ["đi với ny", "lẩu"], "address": "Tầng 1, Vincom Mega Mall Smart City, Tây Mỗ", "distance": "~800m từ Lumiere", "image": "assets/mealprep/mp09_tom_luoc_rau_cu.jpg", "maps_query": "Long Wang Vincom Mega Mall Smart City", "good_dishes": ["Tôm, mực, cá phi lê hấp thủy nhiệt (0 dầu mỡ)", "Thịt bò thăn hấp + rau cải nấm", "1/2 bát cháo hải sản đáy nồi"], "avoid_dishes": ["Há cảo chiên / bánh bao chiên", "Chấm đẫm sốt sa tế dầu"], "sauce_tip": "Pha xì dầu + chanh + tỏi ớt thay sốt vừng béo."}, {"id": "hachidori-vincom", "name": "Hachidori - Ẩm Thực Nhật Bản", "zone": "vincom-date", "zone_label": "Hẹn hò • Vincom Smart City", "price_tier": "high", "price_range": "180.000đ – 350.000đ", "health_tier": "super", "tags": ["đi với ny"], "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ", "distance": "~800m từ Lumiere", "image": "assets/r_sashimi.jpg", "maps_query": "Hachidori Vincom Mega Mall Smart City", "good_dishes": ["Sashimi cá hồi / cá ngừ tươi", "Salad rong biển / Cá hồi tươi", "Lẩu Nhật thanh nhúng bò nạc & nấm"], "avoid_dishes": ["Tempura / Gà chiên Karaage", "Sushi cuộn rưới đẫm sốt mayo"], "sauce_tip": "Chấm nước tương Nhật + wasabi, bỏ qua sốt mayo."}, {"id": "thai-market-vincom", "name": "Thai Market / Thai Express (Vincom)", "zone": "vincom-date", "zone_label": "Hẹn hò • Vincom Smart City", "price_tier": "high", "price_range": "150.000đ – 280.000đ", "health_tier": "mid", "tags": ["đi với ny"], "address": "Tầng 1 & Tầng 3, Vincom Smart City, Tây Mỗ", "distance": "~800m từ Lumiere", "image": "assets/r_thai_salad.jpg", "maps_query": "Thai Market Vincom Mega Mall Smart City", "good_dishes": ["Gỏi cá hồi Thái / Gỏi miến hải sản", "Tháp sườn cay thanh (ăn phần thịt nạc)", "Rau cải xào ít dầu + Tôm nướng"], "avoid_dishes": ["Pad Thai nhiều dầu đường, Cà ri cốt dừa", "Trà sữa Thái"], "sauce_tip": "Không gọi thêm cơm trắng buổi tối, uống nước dùng vừa phải."}, {"id": "king-bbq-vincom", "name": "King BBQ / Gui Gui / Jeonbok (Nướng Hàn)", "zone": "vincom-date", "zone_label": "Hẹn hò • Vincom Smart City", "price_tier": "high", "price_range": "250.000đ – 420.000đ", "health_tier": "mid", "tags": ["đi với ny"], "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ", "distance": "~800m từ Lumiere", "image": "assets/r_bbq_lean.jpg", "maps_query": "King BBQ Vincom Mega Mall Smart City", "good_dishes": ["Thăn bò, nạc vai bò nướng không sốt ngọt", "Tôm mực nướng + cuốn nhiều xà lách & kim chi", "Panchan dưa chuột rau củ"], "avoid_dishes": ["Ba chỉ heo mỡ, nầm nướng bơ/phô mai", "Cơm trộn, tokbokki, nước ngọt"], "sauce_tip": "Gọi Coca Zero / trà đá; chấm muối tiêu chanh."}, {"id": "kichi-kichi-vincom", "name": "Kichi Kichi - Lẩu Băng Chuyền", "zone": "vincom-date", "zone_label": "Hẹn hò • Vincom Smart City", "price_tier": "high", "price_range": "260.000đ – 330.000đ", "health_tier": "mid", "tags": ["đi với ny"], "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ", "distance": "~800m từ Lumiere", "image": "assets/mealprep/mp09_tom_luoc_rau_cu.jpg", "maps_query": "Kichi Kichi Vincom Mega Mall Smart City", "good_dishes": ["Lẩu nấm thanh nhúng bắp bò, tôm, mực, cá", "Đậu hũ trắng, rau cải thảo, nấm kim châm"], "avoid_dishes": ["Váng đậu chiên, xúc xích, viên thả lẩu", "Mì gói thả lẩu lúc cuối"], "sauce_tip": "Chọn nước lẩu nấm thay cho lẩu Tomyum cốt dừa."}, {"id": "kombo-vincom", "name": "Cơm Niêu KOMBO (Salad & Món Chính)", "zone": "vincom-date", "zone_label": "Vincom Smart City", "price_tier": "mid", "price_range": "80.000đ – 140.000đ", "health_tier": "mid", "tags": ["đi với ny"], "address": "Tầng L3, Vincom Mega Mall Smart City, Tây Mỗ", "distance": "~800m từ Lumiere", "image": "assets/mealprep/mp02_uc_ga_bong_cai.jpg", "maps_query": "Kombo Vincom Mega Mall Smart City", "good_dishes": ["Salad gà sốt chanh leo / Salad nhiệt đới", "Bò/Gà sốt tiêu đen (để lại 1/2 cơm cháy)"], "avoid_dishes": ["Ăn hết 1 niêu cơm cháy giòn ngập dầu"], "sauce_tip": "Ăn hết đĩa salad trước rồi mới ăn thịt + ít cơm."}, {"id": "bread-factory-skylake", "name": "Bread Factory Skylake (Poke Bowl)", "zone": "mydinh-caugiay", "zone_label": "Mỹ Đình • Ship 15p", "price_tier": "mid", "price_range": "95.000đ – 150.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "Vinhomes Skylake, Phạm Hùng, Mỹ Đình, Nam Từ Liêm", "distance": "~5.5km từ Lumiere", "image": "assets/mealprep/mp07_poke_ca_hoi.jpg", "maps_query": "Bread Factory Vinhomes Skylake Pham Hung", "good_dishes": ["Poke Bowl cá hồi / cá ngừ tươi", "Salad ức gà + trứng + bánh mì nguyên cám"], "avoid_dishes": ["Bánh ngọt kem bơ, croissant"], "sauce_tip": "Buổi tối chọn đế full salad thay cho cơm."}, {"id": "eatclean-do-duc-duc", "name": "Cơm Gạo Lứt Eatclean Nam Từ Liêm", "zone": "mydinh-caugiay", "zone_label": "Mễ Trì • Ship 15p", "price_tier": "cheap", "price_range": "45.000đ – 60.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "82 Ngõ 32 Đỗ Đức Dục, Mễ Trì, Nam Từ Liêm", "distance": "~4.5km từ Lumiere", "image": "assets/mealprep/mp18_bento_eat_clean.jpg", "maps_query": "82 Ngo 32 Do Duc Duc Me Tri Nam Tu Liem", "good_dishes": ["Cơm gạo lứt ức gà áp chảo + rau luộc", "Thịt nạc luộc + củ quả hấp"], "avoid_dishes": ["Món chiên giòn / gọi thêm cơm trắng"], "sauce_tip": "Chấm nước mắm tỏi ớt nhạt."}, {"id": "bep-nha-bul", "name": "Bếp Nhà Bul – Cơm Lứt & Bún Lứt", "zone": "mydinh-caugiay", "zone_label": "Cầu Giấy • Ship 20p", "price_tier": "mid", "price_range": "55.000đ – 89.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "11 Ngách 260/69 Cầu Giấy (Ngõ 32 Chùa Hà)", "distance": "~8km từ Lumiere", "image": "assets/mealprep/mp08_wrap_uc_ga.jpg", "maps_query": "Bep Nha Bul 260 Cau Giay Ha Noi", "good_dishes": ["Bún gạo lứt trộn ức gà / bò", "Cơm gạo lứt ức gà nướng tiêu đen"], "avoid_dishes": ["Đồ ăn vặt ngọt kèm đơn"], "sauce_tip": "Xin để riêng nước sốt trộn bún."}, {"id": "gingaya-caugiay", "name": "Gingaya – Tiệm Ăn Healthy & Eatclean", "zone": "mydinh-caugiay", "zone_label": "Cầu Giấy • Ship 20p", "price_tier": "mid", "price_range": "60.000đ – 95.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "11A Ngõ 329 Đường Cầu Giấy, Cầu Giấy", "distance": "~8km từ Lumiere", "image": "assets/mealprep/mp01_trung_rau_khoai.jpg", "maps_query": "Gingaya 11A Ngo 329 Cau Giay", "good_dishes": ["Suất cơm healthy tính sẵn calo", "Ức gà sốt tiêu / Cá hồi áp chảo"], "avoid_dishes": ["Thêm đồ ngọt / nước sốt béo"], "sauce_tip": "Ưu tiên suất 400–450 kcal cho bữa trưa."}, {"id": "snap-food-caugiay", "name": "Snap Food – Bánh Mì & Cơm Healthy", "zone": "mydinh-caugiay", "zone_label": "Cầu Giấy • Ship 20p", "price_tier": "mid", "price_range": "55.000đ – 90.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "87A Nguyễn Phong Sắc, Dịch Vọng Hậu, Cầu Giấy", "distance": "~7.5km từ Lumiere", "image": "assets/mealprep/mp04_banh_mi_trung_bo.jpg", "maps_query": "Snap Food 87A Nguyen Phong Sac Cau Giay", "good_dishes": ["Bánh mì nguyên cám kẹp ức gà / trứng", "Cơm gạo lứt vóc dáng"], "avoid_dishes": ["Sốt mayonnaise / phô mai béo"], "sauce_tip": "Chọn loại bánh mì đen nguyên cám 100%."}, {"id": "eat-green-caugiay", "name": "Eat Green – Healthy Food & Salad", "zone": "mydinh-caugiay", "zone_label": "Cầu Giấy • Ship 20p", "price_tier": "mid", "price_range": "60.000đ – 95.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "24 Ngõ 68 Cầu Giấy, Quan Hoa, Cầu Giấy", "distance": "~8.2km từ Lumiere", "image": "assets/mealprep/mp12_salad_uc_ga_bap_cai.jpg", "maps_query": "Eat Green 24 Ngo 68 Cau Giay", "good_dishes": ["Salad tôm nướng rau xanh", "Salad ức gà áp chảo"], "avoid_dishes": ["Rưới hết túi sốt kem béo"], "sauce_tip": "Dùng 1/2 gói sốt mè rang hoặc dầu giấm."}, {"id": "cela-healthy", "name": "Cela Healthy Fastfood (Hot Threads)", "zone": "hanoi-top", "zone_label": "Nội thành HN • Hot Threads", "price_tier": "mid", "price_range": "65.000đ – 115.000đ", "health_tier": "super", "tags": ["lười nấu", "đi với ny"], "address": "71 Ngụy Như Kon Tum (Thanh Xuân) & 32 Thái Thịnh (Đống Đa)", "distance": "~7.5km từ Lumiere", "image": "assets/r_wrap_chicken.jpg", "maps_query": "Cela Healthy Fastfood 71 Nguy Nhu Kon Tum", "good_dishes": ["Pomelo Chicken Wrap (cuộn ức gà bưởi)", "Cela Signature Salad (bơ + trứng cút)"], "avoid_dishes": ["Đặt kèm nhiều bánh chuối ngọt"], "sauce_tip": "Menu ghi sẵn Calo — chọn món dưới 450 kcal."}, {"id": "midori-house", "name": "Midori House (Ghi rõ Calo từng món)", "zone": "hanoi-top", "zone_label": "Nội thành HN • Hot Threads", "price_tier": "mid", "price_range": "75.000đ – 135.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "80A Láng Hạ (Ba Đình) & 20 Lê Đại Hành (HBT)", "distance": "~9km từ Lumiere", "image": "assets/mealprep/mp03_salad_bo_khoai.jpg", "maps_query": "Midori House 80A Lang Ha Ba Dinh", "good_dishes": ["Bún Shirataki 0 tinh bột + ức gà", "Cơm gạo lứt ức gà / cá hồi có bảng Calo"], "avoid_dishes": ["Đồ tráng miệng nhiều đường"], "sauce_tip": "Rất hợp ăn tối vì có bún Shirataki siêu ít calo."}, {"id": "fit-n-ngon", "name": "Fit'n Ngon – Healthy Meal & Macro", "zone": "hanoi-top", "zone_label": "Nội thành HN • Hot Threads", "price_tier": "mid", "price_range": "70.000đ – 120.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "75 Nguyễn Khoái, Hai Bà Trưng, Hà Nội", "distance": "Đặt ship app", "image": "assets/mealprep/mp02_uc_ga_bong_cai.jpg", "maps_query": "Fit n Ngon 75 Nguyen Khoai Ha Noi", "good_dishes": ["Salad gà nướng Caesar chuẩn macro", "Mì trộn gà xíu size S (~350 kcal)"], "avoid_dishes": ["Gọi set quá nhiều tinh bột buổi tối"], "sauce_tip": "Khẩu phần giàu đạm sẵn, hợp ngày tập tạ."}, {"id": "tiem-agora", "name": "Tiệm AGORA – Healthy & Sốt Tươi", "zone": "hanoi-top", "zone_label": "Ba Đình • Hot Threads", "price_tier": "mid", "price_range": "75.000đ – 130.000đ", "health_tier": "super", "tags": ["đi với ny"], "address": "Số 90 Ngõ Núi Trúc, Kim Mã, Ba Đình", "distance": "~10km từ Lumiere", "image": "assets/mealprep/mp12_salad_uc_ga_bap_cai.jpg", "maps_query": "Tiem Agora 90 Ngo Nui Truc Ba Dinh", "good_dishes": ["Build Your Own Bowl (tự chọn đạm + rau)", "Mì Soba thanh đạm + ức gà áp chảo"], "avoid_dishes": ["Smoothie thêm nhiều sữa đặc/đường"], "sauce_tip": "Không gian xinh, rất hợp rủ bạn trai đi ăn chill."}, {"id": "godiet-dongda", "name": "Godiet – Healthy & Fresh Salad", "zone": "hanoi-top", "zone_label": "Đống Đa • Hot Threads", "price_tier": "mid", "price_range": "65.000đ – 110.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "82 Ngõ Thịnh Hào 1, Hàng Bột, Đống Đa", "distance": "~10km từ Lumiere", "image": "assets/mealprep/mp01_trung_rau_khoai.jpg", "maps_query": "Godiet 82 Ngo Thinh Hao 1 Dong Da", "good_dishes": ["Salad tươi ức gà / thịt bò ít béo", "Cơm gạo lứt ức gà mềm không khô"], "avoid_dishes": ["Thêm topping giòn chiên"], "sauce_tip": "Dùng 1/2 sốt đi kèm là đủ vị."}, {"id": "poke-hanoi", "name": "Poke Hanoi – Tô Trộn Cá Hồi Hawaii", "zone": "hanoi-top", "zone_label": "Hoàn Kiếm • Hẹn hò", "price_tier": "high", "price_range": "140.000đ – 210.000đ", "health_tier": "super", "tags": ["đi với ny"], "address": "Tầng 3, Ngõ 11B Hàng Khay, Hoàn Kiếm", "distance": "Đi chơi cuối tuần", "image": "assets/mealprep/mp07_poke_ca_hoi.jpg", "maps_query": "Poke Hanoi 11B Hang Khay Hoan Kiem", "good_dishes": ["Poke cá hồi / cá ngừ + bơ + rong biển", "Đế 1/2 quinoa + 1/2 salad"], "avoid_dishes": ["Topping da cá chiên giòn, sốt mayo nhiều"], "sauce_tip": "Chọn sốt Ponzu hoặc Shoyu thanh ít calo."}, {"id": "pho-ga-luon", "name": "Phở Gà (Gọi Phần Lườn/Ức, Bỏ Da)", "zone": "viet-common", "zone_label": "Món Việt • Rẻ & Dễ Tìm", "price_tier": "cheap", "price_range": "35.000đ – 55.000đ", "health_tier": "mid", "tags": ["lười nấu", "đói khuya"], "address": "Các quán phở gà quanh Tây Mỗ / Smart City / Cầu Cốc", "distance": "Quanh Smart City (< 1km)", "image": "assets/mealprep/mp15_sup_ga_nam.jpg", "maps_query": "Pho ga quanh Vinhomes Smart City Tay Mo", "good_dishes": ["1 bát phở lườn gà xé (xin nhiều hành trần, ít bánh)", "Hoặc gọi bát gà luộc + trứng non không bánh"], "avoid_dishes": ["Quẩy nóng chiên dầu, da gà, phao câu, nước béo"], "sauce_tip": "Không gọi quẩy, bỏ lại 1/2 bánh phở & không húp cạn nước."}, {"id": "pho-bo-tai", "name": "Phở Bò Tái Nạc (Ít Bánh, Không Nước Béo)", "zone": "viet-common", "zone_label": "Món Việt • Rẻ & Dễ Tìm", "price_tier": "cheap", "price_range": "40.000đ – 60.000đ", "health_tier": "mid", "tags": ["lười nấu", "đói khuya"], "address": "Quán phở bò quanh khu Smart City / Tây Mỗ", "distance": "Quanh Smart City (< 1km)", "image": "assets/mealprep/mp06_bo_ap_chao_rau.jpg", "maps_query": "Pho bo quanh Vinhomes Smart City Tay Mo", "good_dishes": ["Phở tái thăn bò (xin ít bánh, nhiều giá/hành trần)", "~380–410 kcal"], "avoid_dishes": ["Phở gầu, gân mỡ, nước béo, quẩy rán"], "sauce_tip": "Dặn chủ quán ngay từ đầu: ít bánh phở, nhiều thịt tái, không nước béo."}, {"id": "mien-ga-nam", "name": "Miến Gà Nấu Nấm / Miến Lươn Mềm", "zone": "viet-common", "zone_label": "Món Việt • Nhẹ Bụng", "price_tier": "cheap", "price_range": "35.000đ – 55.000đ", "health_tier": "mid", "tags": ["lười nấu", "đói khuya"], "address": "Các quán bún miến quanh Smart City / Mỹ Đình", "distance": "Quanh Smart City (< 1km)", "image": "assets/mealprep/mp15_sup_ga_nam.jpg", "maps_query": "Mien ga quanh Vinhomes Smart City", "good_dishes": ["Miến gà phần lườn + măng nấm (~360 kcal)", "Miến lươn nước (chọn lươn MỀM, không chiên)"], "avoid_dishes": ["Lươn chiên giòn, miến xào nhiều dầu, lòng mề mỡ"], "sauce_tip": "Miến dong ít năng lượng hơn bún/phở nhưng nhanh no."}, {"id": "bun-rieu-cua", "name": "Bún Riêu Cua (Lọc Chả Chiên, Nhiều Rau)", "zone": "viet-common", "zone_label": "Món Việt • Trưa Văn Phòng", "price_tier": "cheap", "price_range": "35.000đ – 55.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Quán bún riêu quanh Tây Mỗ / Mỹ Đình", "distance": "Quanh Smart City (< 1.5km)", "image": "assets/mealprep/mp14_dau_hu_sot_ca.jpg", "maps_query": "Bun rieu cua Tay Mo Nam Tu Liem", "good_dishes": ["Bún riêu cua thịt bò + đậu hũ + ngập rau sống (~410 kcal)"], "avoid_dishes": ["Giò tai béo, chả cá chiên, tóp mỡ, quẩy"], "sauce_tip": "Ăn hết rau kinh giới, hoa chuối và thịt bò, bỏ lại 1/2 bún."}, {"id": "bun-moc-doc-mung", "name": "Bún Mọc Dọc Mùng / Sườn Sụn Thanh", "zone": "viet-common", "zone_label": "Món Việt • Ít Dầu Mỡ", "price_tier": "cheap", "price_range": "35.000đ – 55.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Quán bún dọc mùng quanh Smart City / Cầu Giấy", "distance": "Quanh Smart City", "image": "assets/mealprep/mp15_sup_ga_nam.jpg", "maps_query": "Bun moc doc mung Tay Mo Nam Tu Liem", "good_dishes": ["Bún dọc mùng mọc nấm + sườn sụn nạc (~390 kcal)"], "avoid_dishes": ["Móng giò heo, sườn nhiều mỡ"], "sauce_tip": "Dọc mùng cực kỳ ít calo giúp no bụng nhanh."}, {"id": "goi-cuon-tom-thit", "name": "Gỏi Cuốn Tôm Thịt / Phở Cuốn Thăn Bò", "zone": "viet-common", "zone_label": "Món Cuốn • Siêu Hợp Giảm Cân", "price_tier": "cheap", "price_range": "35.000đ – 60.000đ", "health_tier": "super", "tags": ["lười nấu", "đói khuya"], "address": "Đặt ShopeeFood / GrabFood quanh Smart City – Mỹ Đình", "distance": "Ship 10–15p", "image": "assets/mealprep/mp19_goi_cuon_tom_thit.jpg", "maps_query": "Goi cuon tom thit pho cuon My Dinh", "good_dishes": ["3–4 chiếc gỏi cuốn tôm thịt nạc (~250 kcal)", "Phở cuốn thịt bò + thật nhiều rau thơm"], "avoid_dishes": ["Phở chiên phồng, phở chiên trứng ngập dầu"], "sauce_tip": "Chấm nước mắm chua ngọt nhạt, tránh chấm đẫm tương đậu phộng béo."}, {"id": "banh-trang-thit-luoc", "name": "Bánh Tráng Cuốn Thịt Heo Luộc (Hoàng Bèo / Quán Việt)", "zone": "viet-common", "zone_label": "Món Cuốn • Dễ Ăn Với Ny", "price_tier": "mid", "price_range": "75.000đ – 130.000đ", "health_tier": "mid", "tags": ["đi với ny"], "address": "Khu Mỹ Đình / Cầu Giấy / Đặt ship Smart City", "distance": "15–20p hoặc ship", "image": "assets/mealprep/mp19_goi_cuon_tom_thit.jpg", "maps_query": "Banh trang cuon thit heo My Dinh Nam Tu Liem", "good_dishes": ["Thịt chân giò luộc lọc bớt mỡ + rổ rau sống + dưa chuột dứa"], "avoid_dishes": ["Nem lụi nướng quá nhiều, thịt quay giòn bì nhiều mỡ"], "sauce_tip": "Cuốn nhiều rau sống với bánh tráng mỏng, chấm mắm nêm vừa phải."}, {"id": "bo-nhung-giam", "name": "Bò Nhúng Giấm / Bò Nướng Lá Lốt Cuốn Rau", "zone": "viet-common", "zone_label": "Hẹn hò • Lẩu Cuốn Ít Béo", "price_tier": "mid", "price_range": "120.000đ – 180.000đ/người", "health_tier": "super", "tags": ["đi với ny"], "address": "Khu Mỹ Đình / Mễ Trì / Cầu Giấy", "distance": "15–20p di chuyển", "image": "assets/mealprep/mp06_bo_ap_chao_rau.jpg", "maps_query": "Bo nhung giam My Dinh Nam Tu Liem", "good_dishes": ["Thịt thăn bò nhúng giấm thanh cuốn rau rừng (~380 kcal)", "Bò nướng lá lốt ráo mỡ cuốn xà lách"], "avoid_dishes": ["Nầm nướng bơ, vú heo nướng, ăn nhiều bún kèm"], "sauce_tip": "Không dùng bơ khi nướng, nhúng nước giấm thanh 0 dầu mỡ."}, {"id": "com-tam-suon-nac", "name": "Cơm Tấm Sườn Cốt Lết / Ức Gà Nướng (1/2 Cơm)", "zone": "viet-common", "zone_label": "Món Việt • Cơm Văn Phòng", "price_tier": "cheap", "price_range": "40.000đ – 60.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Các quán cơm tấm quanh Tây Mỗ / Mỹ Đình", "distance": "Ship 10–15p", "image": "assets/mealprep/mp10_com_gao_lut_ga.jpg", "maps_query": "Com tam suon My Dinh Tay Mo", "good_dishes": ["Cơm tấm gà nướng bỏ da hoặc sườn cốt lết + đồ chua (~430 kcal)"], "avoid_dishes": ["Bì heo, chả trứng nhiều mỡ, mỡ hành đẫm cơm"], "sauce_tip": "Dặn quán giảm 1/2 cơm, bỏ mỡ hành & lấy nhiều dưa leo đồ chua."}, {"id": "com-binh-dan-thit-luoc", "name": "Cơm Phần Gia Đình: Thịt Luộc / Đậu Sốt Cà + Rau Luộc", "zone": "viet-common", "zone_label": "Món Việt • Rẻ & Chuẩn Nhất", "price_tier": "cheap", "price_range": "35.000đ – 55.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "Các quán cơm văn phòng sạch quanh Smart City / Tây Mỗ", "distance": "< 1km", "image": "assets/mealprep/mp14_dau_hu_sot_ca.jpg", "maps_query": "Com van phong Vinhomes Smart City Tay Mo", "good_dishes": ["Thịt bắp/ba chỉ luộc gạt mỡ + Rau muống/bắp cải luộc + Canh chua", "Đậu hũ nhồi thịt sốt cà chua nhạt / Canh khổ qua nhồi thịt"], "avoid_dishes": ["Thịt kho tàu nhiều mỡ, gà chiên mắm, cà pháo quá mặn buổi tối"], "sauce_tip": "Chỉ lấy 1/2 chén cơm, xin 2 phần rau luộc."}, {"id": "lau-rieu-cua-bap-bo", "name": "Lẩu Riêu Cua Bắp Bò / Lẩu Nấm / Lẩu Gà Ác", "zone": "viet-common", "zone_label": "Hẹn hò • Ăn Nhóm / Ny", "price_tier": "high", "price_range": "160.000đ – 250.000đ/người", "health_tier": "super", "tags": ["đi với ny"], "address": "Các quán lẩu khu Mỹ Đình / Lê Đức Thọ / Cầu Giấy", "distance": "15p từ Lumiere", "image": "assets/mealprep/mp09_tom_luoc_rau_cu.jpg", "maps_query": "Lau rieu cua bap bo My Dinh Nam Tu Liem", "good_dishes": ["Bắp bò hoa nhúng, gà ác thuốc bắc, đậu hũ trắng, rau muống, hoa chuối, nấm (~380 kcal/bát)"], "avoid_dishes": ["Quẩy, váng đậu chiên, giò chiên, mì tôm thả lẩu"], "sauce_tip": "Tập trung ăn cái (thịt bò + nấm + rau), hạn chế húp quá nhiều nước lẩu."}, {"id": "hai-san-hap-nuong", "name": "Quán Hải Sản Hấp / Nướng Mọi (Tôm, Mực, Ngao, Hàu)", "zone": "viet-common", "zone_label": "Hẹn hò • Giàu Đạm Ít Béo", "price_tier": "high", "price_range": "180.000đ – 350.000đ/người", "health_tier": "super", "tags": ["đi với ny"], "address": "Quán hải sản khu Mễ Trì / Mỹ Đình / Cầu Giấy", "distance": "15p từ Lumiere", "image": "assets/mealprep/mp09_tom_luoc_rau_cu.jpg", "maps_query": "Hai san My Dinh Me Tri Nam Tu Liem", "good_dishes": ["Tôm sú hấp sả, Mực hấp gừng, Ngao hấp thái, Cá hấp xì dầu"], "avoid_dishes": ["Tôm chiên xù, mực chiên bơ tỏi, hàu nướng phô mai"], "sauce_tip": "Hải sản hấp gần như 100% đạm sạch siêu ít béo — ăn tối thoải mái nhất!"}, {"id": "chao-sup-hai-san", "name": "Cháo Súp Hải Sản / Cháo Thịt Bằm / Cháo Gà", "zone": "viet-common", "zone_label": "Cứu Đói Đêm • Rẻ & Ấm Bụng", "price_tier": "cheap", "price_range": "30.000đ – 50.000đ", "health_tier": "mid", "tags": ["đói khuya", "lười nấu"], "address": "Cháo dinh dưỡng / Cháo đêm quanh Smart City – Tây Mỗ", "distance": "< 1km / Ship 10p", "image": "assets/mealprep/mp15_sup_ga_nam.jpg", "maps_query": "Chao ga chao hai san Tay Mo Smart City", "good_dishes": ["1 bát cháo loãng tôm/thịt bằm/gà xé (thêm 1 trứng luộc/chần) (~280–320 kcal)"], "avoid_dishes": ["Cháo sườn quẩy rán, cháo lòng dồi rán nhiều mỡ"], "sauce_tip": "Hợp những đêm edit video đói bụng cần đồ ấm nhẹ dễ ngủ."}, {"id": "circle-k-vinmart-24h", "name": "Cửa Hàng Tiện Lợi (Circle K / WinMart+ Dưới Chân Tòa)", "zone": "smart-city", "zone_label": "Nội khu 24/7 • Cứu Đói Đêm", "price_tier": "cheap", "price_range": "15.000đ – 45.000đ", "health_tier": "super", "tags": ["đói khuya", "lười nấu"], "address": "Chân tòa Lumiere / Vinhomes Smart City", "distance": "Ngay dưới sảnh (< 100m)", "image": "assets/mealprep/mp11_trung_luoc_dau_que.jpg", "maps_query": "WinMart Circle K Vinhomes Smart City", "good_dishes": ["Trứng gà luộc sẵn / Sữa chua không đường", "Chuối, ổi, dưa chuột bao tử", "Ức gà ăn liền đóng gói / Sữa đậu nành không đường"], "avoid_dishes": ["Mì ly, xúc xích chiên, bánh bao chiên, trà sữa đóng chai"], "sauce_tip": "Cứu nguy lúc 23h–1h đêm đói edit video: 1 hũ sữa chua 0đ + 1 trứng luộc."}, {"id": "vejo-hoan-kiem", "name": "Vejo – The Vege Journey (Thực Dưỡng)", "zone": "hanoi-top", "zone_label": "Hoàn Kiếm • Eat Clean", "price_tier": "mid", "price_range": "75.000đ – 130.000đ", "health_tier": "super", "tags": ["đi với ny"], "address": "46B Bát Đàn, Hoàn Kiếm, Hà Nội", "distance": "Cuối tuần lên phố", "image": "assets/mealprep/mp03_salad_bo_khoai.jpg", "maps_query": "Vejo 46B Bat Dan Hoan Kiem", "good_dishes": ["Salad thực dưỡng ngũ cốc", "Cơm lứt đậu hũ nấm thanh đạm"], "avoid_dishes": ["Bánh ngọt nhiều kem"], "sauce_tip": "Rất nhẹ bụng, thích hợp ngày thanh lọc."}, {"id": "foxy-salad-tan-trieu", "name": "Foxy Salad (Rau Thủy Canh VietGAP)", "zone": "hanoi-top", "zone_label": "Thanh Trì • Ship HN", "price_tier": "mid", "price_range": "65.000đ – 115.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "Tổng cục 5 Tân Triều & Times City", "distance": "Đặt ship app", "image": "assets/mealprep/mp12_salad_uc_ga_bap_cai.jpg", "maps_query": "Foxy Salad Tan Trieu Thanh Tri", "good_dishes": ["Salad lườn ngỗng sốt Nhật", "Cơm gạo lứt cá thu áp chảo"], "avoid_dishes": ["Gọi gấp đôi sốt béo"], "sauce_tip": "Rau thủy canh rất giòn sạch."}, {"id": "bun-thang-ha-noi", "name": "Bún Thang Hà Nội (Lọc Da, Ít Bún)", "zone": "viet-common", "zone_label": "Món Việt • Ít Dầu Mỡ", "price_tier": "cheap", "price_range": "40.000đ – 55.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Quán bún thang quanh Mỹ Đình / Cầu Giấy", "distance": "15p / Ship app", "image": "assets/mealprep/mp15_sup_ga_nam.jpg", "maps_query": "Bun thang My Dinh Cau Giay", "good_dishes": ["Bún thang lườn gà xé + trứng thái chỉ + giò nạc (~380 kcal)"], "avoid_dishes": ["Da gà, trứng muối nhiều béo, nước béo"], "sauce_tip": "Ăn hết thịt + trứng, chừa lại 1/2 bún."}, {"id": "bun-cha-loc-nac", "name": "Bún Chả (Chọn Chả Miếng Nạc, Ít Bún)", "zone": "viet-common", "zone_label": "Món Việt • Ăn Thông Minh", "price_tier": "cheap", "price_range": "40.000đ – 55.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Quanh Smart City / Tây Mỗ / Mỹ Đình", "distance": "< 1km", "image": "assets/r_bbq_lean.jpg", "maps_query": "Bun cha Tay Mo Smart City", "good_dishes": ["Bún chả gọi toàn chả miếng nạc + ngập rau sống xà lách"], "avoid_dishes": ["Nem cua bể chiên giòn, chả băm nhiều mỡ, húp nước mắm đường"], "sauce_tip": "Bỏ nem rán, ăn 1/2 đĩa bún và chấm nhạt."}, {"id": "banh-cuon-it-mo", "name": "Bánh Cuốn Nóng (Gọi Chả Nạc, Ít Hành Mỡ)", "zone": "viet-common", "zone_label": "Món Việt • Sáng Nhanh", "price_tier": "cheap", "price_range": "30.000đ – 45.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Quanh Tây Mỗ / Smart City", "distance": "< 1km", "image": "assets/mealprep/mp19_goi_cuon_tom_thit.jpg", "maps_query": "Banh cuon Tay Mo Nam Tu Liem", "good_dishes": ["1 đĩa vừa bánh cuốn nhân thịt mộc nhĩ + trứng hấp + rau thơm"], "avoid_dishes": ["Chả mỡ chiên nhiều, rưới ngập mỡ hành"], "sauce_tip": "Ăn buổi sáng hoặc trưa, tránh ăn đêm muộn."}, {"id": "nom-bo-kho-ngo-sen", "name": "Nộm Bò Khô / Gỏi Ngó Sen Tôm Thịt", "zone": "viet-common", "zone_label": "Ăn Vặt Healthy • Rẻ", "price_tier": "cheap", "price_range": "35.000đ – 55.000đ", "health_tier": "super", "tags": ["đói khuya", "lười nấu"], "address": "Các quán nộm quanh Mỹ Đình / Cầu Giấy / Tây Mỗ", "distance": "Ship 10–15p", "image": "assets/r_thai_salad.jpg", "maps_query": "Nom bo kho My Dinh Cau Giay", "good_dishes": ["Nộm đu đủ bò khô (~230 kcal)", "Gỏi ngó sen tôm thịt nạc"], "avoid_dishes": ["Bánh bột lọc chiên, nem chua rán ăn kèm"], "sauce_tip": "Giảm lạc rang và tránh gọi thêm đồ chiên."}, {"id": "vit-ngan-luoc-bo-da", "name": "Ngan / Vịt Luộc (Lọc Nạc Bỏ Da, Ít Bún)", "zone": "viet-common", "zone_label": "Món Việt • Nhiều Đạm", "price_tier": "mid", "price_range": "60.000đ – 120.000đ", "health_tier": "mid", "tags": ["đi với ny", "lười nấu"], "address": "Quán bún/lẩu ngan quanh Tây Mỗ / Mỹ Đình", "distance": "< 2km", "image": "assets/mealprep/mp02_uc_ga_bong_cai.jpg", "maps_query": "Bun ngan Tay Mo My Dinh", "good_dishes": ["Đĩa ngan luộc phần lườn bỏ da + canh măng tiết + dưa chuột"], "avoid_dishes": ["Da ngan béo, phao câu, bún trộn nhiều mỡ hành"], "sauce_tip": "Thịt ngan bỏ da rất nhiều đạm nạc."}, {"id": "ga-nuong-bo-da", "name": "Gà Nướng Mật Ong / Gà Hấp Lá Chanh (Bỏ Da)", "zone": "viet-common", "zone_label": "Đạm Cao • Đi Với Ny", "price_tier": "mid", "price_range": "90.000đ – 150.000đ", "health_tier": "mid", "tags": ["đi với ny", "lười nấu"], "address": "Quán gà nướng quanh Mỹ Đình / Smart City", "distance": "Ship 15p", "image": "assets/mealprep/mp02_uc_ga_bong_cai.jpg", "maps_query": "Ga nuong Tay Mo My Dinh", "good_dishes": ["Nửa con gà ta hấp/nướng bỏ da + rau răm dưa chuột"], "avoid_dishes": ["Da gà quay giòn, xôi chiên phồng ăn kèm"], "sauce_tip": "Nhất định lột bỏ lớp da gà là giảm 50% mỡ thừa."}, {"id": "bo-ne-it-bo", "name": "Bò Né / Bít Tết Việt (Gọi Ốp La + Salad, Ít Khoai)", "zone": "viet-common", "zone_label": "Món Việt • Đạm Cao", "price_tier": "mid", "price_range": "65.000đ – 120.000đ", "health_tier": "mid", "tags": ["đi với ny"], "address": "Quán bít tết / bò né quanh Mỹ Đình / Cầu Giấy", "distance": "15p", "image": "assets/mealprep/mp06_bo_ap_chao_rau.jpg", "maps_query": "Bit tet My Dinh Nam Tu Liem", "good_dishes": ["Thăn bò áp chảo + 1 trứng ốp + salad dưa chuột cà chua"], "avoid_dishes": ["Khoai tây chiên, pate béo, rưới đẫm sốt kem/bơ"], "sauce_tip": "Dặn quán bỏ pate, giảm bơ trên chảo gang và ăn 1/2 bánh mì."}, {"id": "canh-chua-ca-loc", "name": "Cơm Canh Chua Cá Lóc / Cá Kho Tộ Thanh", "zone": "viet-common", "zone_label": "Cơm Việt • Thanh Đạm", "price_tier": "cheap", "price_range": "45.000đ – 65.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "Quán cơm niêu / cơm gia đình quanh Smart City – Mỹ Đình", "distance": "< 2km", "image": "assets/mealprep/mp17_ca_thu_ap_chao.jpg", "maps_query": "Com gia dinh Smart City Tay Mo", "good_dishes": ["1 bát canh chua cá lóc nhiều giá dọc mùng + 1 khúc cá + 1/2 chén cơm"], "avoid_dishes": ["Cá chiên giòn rưới mắm đường"], "sauce_tip": "Cá ít calo và dễ tiêu hơn thịt đỏ vào buổi tối."}, {"id": "salad-buoi-tom-thit", "name": "Gỏi Bưởi Tôm Thịt / Salad Nhiệt Đới", "zone": "viet-common", "zone_label": "Siêu Ít Calo • Tối Nhẹ", "price_tier": "mid", "price_range": "60.000đ – 110.000đ", "health_tier": "super", "tags": ["đói khuya", "đi với ny"], "address": "Các quán món Việt / nhà hàng tại Vincom Smart City", "distance": "~800m", "image": "assets/mealprep/mp20_hoa_qua_it_ngot.jpg", "maps_query": "Nha hang Viet Vincom Smart City", "good_dishes": ["Gỏi bưởi tôm sú + thịt nạc xé (~260 kcal)"], "avoid_dishes": ["Bánh phồng tôm chiên giòn ăn kèm"], "sauce_tip": "Bưởi hỗ trợ tiêu hóa và cực kỳ ít đường."}, {"id": "lau-ga-ac-thuoc-bac", "name": "Lẩu Gà Ác Thuốc Bắc / Lẩu Nấm Thiên Nhiên", "zone": "viet-common", "zone_label": "Hẹn Hò • Ấm Bụng Mùa Đông", "price_tier": "high", "price_range": "160.000đ – 240.000đ/người", "health_tier": "super", "tags": ["đi với ny"], "address": "Khu Mỹ Đình / Cầu Giấy (Ashima / Lẩu gà)", "distance": "15p", "image": "assets/mealprep/mp15_sup_ga_nam.jpg", "maps_query": "Lau nam My Dinh Cau Giay", "good_dishes": ["Gà ác nạc, các loại nấm đùi gà/kim châm, ngải cứu, mồng tơi"], "avoid_dishes": ["Quẩy, váng đậu chiên, mì tôm"], "sauce_tip": "Rất hợp tối mùa đông Hà Nội, vừa ấm vừa nhẹ bụng."}, {"id": "sushi-sashimi-isushi", "name": "iSushi / Tokyo Deli (Nhật Bản)", "zone": "hanoi-top", "zone_label": "Hẹn Hò • Mỹ Đình / Cầu Giấy", "price_tier": "high", "price_range": "200.000đ – 380.000đ/người", "health_tier": "super", "tags": ["đi với ny"], "address": "Khu Mỹ Đình (The Garden / Trần Thái Tông)", "distance": "15p", "image": "assets/r_sashimi.jpg", "maps_query": "iSushi Tokyo Deli My Dinh Cau Giay", "good_dishes": ["Sashimi cá hồi, cá ngừ, bạch tuộc, đậu nành Edamame, canh Miso"], "avoid_dishes": ["Tempura, bánh xèo Nhật nhiều mayo, cơm lươn"], "sauce_tip": "Edamame luộc + sashimi là combo đạm sạch hoàn hảo."}, {"id": "kimbap-gao-lut-han", "name": "Cơm Cuộn Rong Biển Kimbap Ít Cơm / Gạo Lứt", "zone": "mydinh-caugiay", "zone_label": "Mỹ Đình • Rẻ & Tiện", "price_tier": "cheap", "price_range": "40.000đ – 65.000đ", "health_tier": "mid", "tags": ["lười nấu"], "address": "Các quán Hàn khu Mễ Trì / The Manor Mỹ Đình", "distance": "15p / Ship app", "image": "assets/mealprep/mp18_bento_eat_clean.jpg", "maps_query": "Kimbap Me Tri The Manor My Dinh", "good_dishes": ["Kimbap cá ngừ / bò ít cơm nhiều rau củ + trứng cuộn"], "avoid_dishes": ["Kimbap chiên xù, tokbokki phô mai, gà rán sốt ngọt"], "sauce_tip": "Ăn 1 cuộn vừa (khoảng 6–8 khoanh nhỏ) cho bữa trưa."}, {"id": "trung-hap-canh-rong-bien", "name": "Set Cơm Hàn Thanh: Canh Rong Biển + Trứng Hấp", "zone": "mydinh-caugiay", "zone_label": "Mễ Trì • Nhẹ Bụng Tối", "price_tier": "mid", "price_range": "65.000đ – 110.000đ", "health_tier": "super", "tags": ["đói khuya", "lười nấu"], "address": "Khu Mễ Trì / Keangnam / Skylake Phạm Hùng", "distance": "15p", "image": "assets/mealprep/mp14_dau_hu_sot_ca.jpg", "maps_query": "Canh rong bien trung hap Me Tri Nam Tu Liem", "good_dishes": ["1 thố trứng hấp xốp + 1 bát canh rong biển thịt bò + panchan kim chi"], "avoid_dishes": ["Cơm trộn nhiều sốt dầu mè đường"], "sauce_tip": "Trứng hấp + canh rong biển ít calo nhưng cực kỳ no ấm."}, {"id": "sua-chua-hy-lap-hat-chia", "name": "Sữa Chua Hy Lạp / Smoothie Bowl Ít Đường", "zone": "smart-city", "zone_label": "Ăn Vặt Healthy • Smart City", "price_tier": "cheap", "price_range": "35.000đ – 60.000đ", "health_tier": "super", "tags": ["đói khuya", "lười nấu"], "address": "Đặt GrabFood / ShopeeFood quanh Smart City – Mỹ Đình", "distance": "Ship 10–15p", "image": "assets/mealprep/mp13_yen_mach_sua_chua.jpg", "maps_query": "Sua chua Hy Lap Healthy Smart City My Dinh", "good_dishes": ["Sữa chua Hy Lạp không đường + táo/kiwi/hạt chia (~160 kcal)"], "avoid_dishes": ["Trà sữa kem cheese, sữa chua trân châu đường đen"], "sauce_tip": "Cứu tinh thay thế hoàn hảo khi thèm trà sữa buổi chiều/tối."}, {"id": "banh-mi-den-ca-ngu", "name": "Bánh Mì Đen Kẹp Cá Ngừ / Trứng Ốp (Không Pate)", "zone": "mydinh-caugiay", "zone_label": "Sáng / Trưa Nhanh • Rẻ", "price_tier": "cheap", "price_range": "30.000đ – 55.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "Tiệm bánh mì healthy / Bakery tại Smart City – Mỹ Đình", "distance": "< 2km", "image": "assets/mealprep/mp04_banh_mi_trung_bo.jpg", "maps_query": "Banh mi den nguyen cam Smart City My Dinh", "good_dishes": ["1 bánh mì nguyên cám kẹp cá ngừ + trứng + thật nhiều xà lách cà chua"], "avoid_dishes": ["Bánh mì pate chả lụa ngập bơ sốt mayonnaise"], "sauce_tip": "Dặn bỏ pate và sốt bơ đường."}, {"id": "pho-chua-nom-bo", "name": "Đồ Cuốn / Bún Trộn Ức Gà Xé Phay", "zone": "mydinh-caugiay", "zone_label": "Trưa Mát • Ít Dầu", "price_tier": "cheap", "price_range": "40.000đ – 60.000đ", "health_tier": "super", "tags": ["lười nấu"], "address": "Các quán Eat Clean / Bún trộn quanh Cầu Giấy – Mỹ Đình", "distance": "Ship 15–20p", "image": "assets/mealprep/mp08_wrap_uc_ga.jpg", "maps_query": "Bun tron uc ga My Dinh Cau Giay", "good_dishes": ["Bún gạo lứt / bún trộn ức gà xé + dưa leo + giá đỗ (~370 kcal)"], "avoid_dishes": ["Hành phi ngập dầu, lạc rang quá nhiều"], "sauce_tip": "Chan 1/2 phần nước mắm trộn là vừa vị."}];
 const LOCKET_DATA = {"updated_at": "2026-11-26 21:05", "days": [{"date": "2026-11-24", "label": "Thứ 3 (24/11)", "meals": {"morning": {"status": "white", "time": "-", "note": "Chưa up Locket (mới kết bạn lúc tối)"}, "lunch": {"status": "white", "time": "-", "note": "Chưa up Locket"}, "dinner": {"status": "red", "time": "23:07", "note": "Nướng chảo bơ, phô mai, thịt/nầm + nước ngọt (có gọi đĩa rau dưa chuột)"}}, "fruit_snack": {"status": "white", "note": "Chưa thấy"}}, {"date": "2026-11-25", "label": "Thứ 4 (25/11)", "meals": {"morning": {"status": "white", "time": "-", "note": "Chưa up Locket (thường nhịn sáng)"}, "lunch": {"status": "green", "time": "13:03", "note": "4 trứng luộc (2 người) + cải thảo & nấm luộc siêu chuẩn"}, "dinner": {"status": "red", "time": "20:54", "note": "2 đĩa chim quay + đĩa nem chua rán tẩm bột chiên giòn"}}, "fruit_snack": {"status": "green", "note": "13:03 ăn cóc xanh ít calo"}}, {"date": "2026-11-26", "label": "Thứ 5 (26/11)", "meals": {"morning": {"status": "white", "time": "-", "note": "Chưa up Locket"}, "lunch": {"status": "white", "time": "-", "note": "Chưa up Locket"}, "dinner": {"status": "green", "time": "20:01", "note": "Gỏi cá hồi + sườn hầm thanh + rau cải xào (không cơm, không đồ chiên)"}}, "fruit_snack": {"status": "white", "note": "Chưa thấy ảnh hoa quả"}}]};
+const TRACKER_DATA = {"height_cm": 160, "start_weight_kg": 64.0, "goal_weight_kg": 50.0, "history": [{"date": "2026-11-24", "weight_kg": 64.0, "waist_smallest_cm": null, "belly_navel_cm": null, "glutes_cm": null, "thigh_l_cm": null, "thigh_r_cm": null, "arm_l_cm": null, "arm_r_cm": null, "notes": "Buổi 1 tại Lumiere A3 tầng 20"}]};
+const MEALPREP_ITEMS = [{"image": "assets/mealprep/mp01_trung_rau_khoai.jpg", "caption": "Tô Ức Gà + 2 Trứng Luộc + Đậu Rau Củ (~420 kcal)"}, {"image": "assets/mealprep/mp02_uc_ga_bong_cai.jpg", "caption": "Ức Gà Áp Chảo Chanh + Rau Củ Hấp (~380 kcal)"}, {"image": "assets/mealprep/mp03_salad_bo_khoai.jpg", "caption": "Salad Khoai Lang + Bơ + Rau Xanh (~390 kcal)"}, {"image": "assets/mealprep/mp04_banh_mi_trung_bo.jpg", "caption": "Bánh Mì Đen + Bơ + Trứng Ốp 0 Dầu (~320 kcal)"}, {"image": "assets/mealprep/mp05_ca_hoi_rau_xanh.jpg", "caption": "Cá Hồi Áp Chảo + Rau Xanh (~430 kcal)"}, {"image": "assets/mealprep/mp06_bo_ap_chao_rau.jpg", "caption": "Thăn Bò Áp Chảo + Rau Sống (~410 kcal)"}, {"image": "assets/mealprep/mp07_poke_ca_hoi.jpg", "caption": "Poke Bowl Cá Hồi / Đậu Hũ Trứng (~440 kcal)"}, {"image": "assets/mealprep/mp08_wrap_uc_ga.jpg", "caption": "Cuộn Ức Gà Bưởi & Rau Sống (~360 kcal)"}, {"image": "assets/mealprep/mp09_tom_luoc_rau_cu.jpg", "caption": "Tôm Hấp + Rau Củ Thanh Đạm (~310 kcal)"}, {"image": "assets/mealprep/mp10_com_gao_lut_ga.jpg", "caption": "1/2 Chén Cơm Lứt + Gà & Rau (~430 kcal)"}, {"image": "assets/mealprep/mp11_trung_luoc_dau_que.jpg", "caption": "Bữa Nhanh: Trứng Luộc + Rau Xanh (~280 kcal)"}, {"image": "assets/mealprep/mp12_salad_uc_ga_bap_cai.jpg", "caption": "Salad Ức Gà Xé Bắp Cải Tím (~340 kcal)"}, {"image": "assets/mealprep/mp13_yen_mach_sua_chua.jpg", "caption": "Salad Rau Bina + Bơ + Hạt (~330 kcal)"}, {"image": "assets/mealprep/mp14_dau_hu_sot_ca.jpg", "caption": "Đậu Hũ Áp Chảo + Trứng Luộc + Rau (~350 kcal)"}, {"image": "assets/mealprep/mp15_sup_ga_nam.jpg", "caption": "Súp Nấu Nấm Nhẹ Bụng Buổi Tối (~260 kcal)"}, {"image": "assets/mealprep/mp16_khoai_lang_trung.jpg", "caption": "Trứng Luộc + Bơ + Củ Cải & Rau (~370 kcal)"}, {"image": "assets/mealprep/mp17_ca_thu_ap_chao.jpg", "caption": "Cá Thu Áp Chảo + Đậu Ve Luộc (~410 kcal)"}, {"image": "assets/mealprep/mp18_bento_eat_clean.jpg", "caption": "Hộp Cơm Lứt Ngũ Sắc Eat Clean (~440 kcal)"}, {"image": "assets/mealprep/mp19_goi_cuon_tom_thit.jpg", "caption": "Gỏi Cuốn / Há Cảo Hấp Ít Béo (~320 kcal)"}, {"image": "assets/mealprep/mp20_hoa_qua_it_ngot.jpg", "caption": "Hoa Quả Ít Ngọt Ăn Bữa Phụ (~90–130 kcal)"}];
 
 let curZone = 'all';
+let curPrice = 'all';
+let curHealth = 'all';
+let curSos = '';
 let curWindow = 7;
+
+document.getElementById('rest-count-tab').textContent = RESTAURANTS.length;
 
 function showTab(id, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -449,10 +498,32 @@ function showTab(id, btn) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function setRestFilter(zone, btn) {
-  curZone = zone;
-  document.querySelectorAll('#tab-eatout .f-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+function toggleSos(tag, btn) {
+  if (curSos === tag) {
+    curSos = '';
+    btn.classList.remove('active');
+  } else {
+    curSos = tag;
+    document.querySelectorAll('.f-btn.sos').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderRestaurants();
+}
+
+function setRestFilter(kind, val, btn) {
+  if (kind === 'zone') curZone = val;
+  if (kind === 'price') curPrice = val;
+  if (kind === 'health') {
+    curHealth = (curHealth === val) ? 'all' : val;
+    btn.classList.toggle('active', curHealth === val);
+    renderRestaurants();
+    return;
+  }
+  const groupBar = btn.parentElement;
+  groupBar.querySelectorAll('.f-btn').forEach(b => {
+    if (!b.onclick.toString().includes("'health'")) b.classList.remove('active');
+  });
+  btn.classList.add('active');
   renderRestaurants();
 }
 
@@ -460,25 +531,30 @@ function renderRestaurants() {
   const q = (document.getElementById('rest-search').value || '').trim().toLowerCase();
   const list = RESTAURANTS.filter(r => {
     if (curZone !== 'all' && r.zone !== curZone) return false;
+    if (curPrice !== 'all' && r.price_tier !== curPrice) return false;
+    if (curHealth === 'super' && r.health_tier !== 'super') return false;
+    if (curSos && !(r.tags || []).includes(curSos)) return false;
     if (!q) return true;
     const hay = [r.name, r.address, r.zone_label, ...r.good_dishes, ...r.avoid_dishes, r.sauce_tip].join(' ').toLowerCase();
     return hay.includes(q);
   });
+  document.getElementById('rest-showing').textContent = `Đang hiển thị ${list.length} / ${RESTAURANTS.length} quán & món ăn phù hợp`;
   const grid = document.getElementById('rest-grid');
   if (!list.length) {
-    grid.innerHTML = '<div class="card">Không tìm thấy quán phù hợp từ khóa này. Thử gõ tên món như "cá hồi", "ức gà", "Vincom"...</div>';
+    grid.innerHTML = '<div class="card">Không có quán nào khớp bộ lọc này. Bạn bấm "Tất cả" hoặc bỏ bớt nút lọc nhé!</div>';
     return;
   }
   grid.innerHTML = list.map(r => `
     <div class="rest-card">
-      <img class="rest-img" src="${r.image}" alt="${r.name}">
+      <img class="rest-img" loading="lazy" src="${r.image}" alt="${r.name}">
       <div class="rest-body">
-        <div><span class="rest-zone">${r.zone_label}</span></div>
-        <h3 class="rest-name">${r.name}</h3>
-        <div class="rest-meta">
-          📍 ${r.address}<br>
-          📏 <b>${r.distance}</b> &nbsp;•&nbsp; 💰 ${r.price_range}
+        <div class="badge-row">
+          <span class="rest-zone">${r.zone_label}</span>
+          <span class="rest-zone ${r.health_tier === 'super' ? 'tier-super' : 'tier-mid'}">${r.health_tier === 'super' ? '🌟 Siêu Healthy' : '🟡 Tầm Trung'}</span>
+          <span class="rest-zone price-pill">💰 ${r.price_range}</span>
         </div>
+        <h3 class="rest-name">${r.name}</h3>
+        <div class="rest-meta">📍 ${r.address} • <b>${r.distance}</b></div>
         <div class="dish-box dish-good">
           <b>🟢 MÓN NÊN GỌI:</b>
           <ul>${r.good_dishes.map(d => `<li>${d}</li>`).join('')}</ul>
@@ -487,9 +563,18 @@ function renderRestaurants() {
           <b>🔴 MÓN CẦN NÉ:</b>
           <ul>${r.avoid_dishes.map(d => `<li>${d}</li>`).join('')}</ul>
         </div>
-        <div class="sauce-tip">💡 <b>Mẹo sốt/chấm:</b> ${r.sauce_tip}</div>
+        <div class="sauce-tip">💡 <b>Mẹo sốt/cách ăn:</b> ${r.sauce_tip}</div>
         <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.maps_query)}">🗺️ Mở Google Maps Chỉ Đường</a>
       </div>
+    </div>
+  `).join('');
+}
+
+function renderMealPrep() {
+  document.getElementById('mealprep-grid').innerHTML = MEALPREP_ITEMS.map(m => `
+    <div class="mp-card">
+      <img loading="lazy" src="${m.image}" alt="${m.caption}">
+      <div class="mp-cap">${m.caption}</div>
     </div>
   `).join('');
 }
@@ -524,12 +609,20 @@ function renderScoreHistory() {
       counts[st] = (counts[st] || 0) + 1;
     });
   });
+  const total = Math.max(1, counts.green + counts.yellow + counts.red + counts.white);
 
   document.getElementById('score-stats').innerHTML = `
     <div class="stat-box dot-green"><span class="stat-num">${counts.green}</span><span class="stat-lbl">🟢 Xanh</span></div>
     <div class="stat-box dot-yellow"><span class="stat-num">${counts.yellow}</span><span class="stat-lbl">🟡 Vàng</span></div>
     <div class="stat-box dot-red"><span class="stat-num">${counts.red}</span><span class="stat-lbl">🔴 Đỏ</span></div>
     <div class="stat-box dot-white"><span class="stat-num">${counts.white}</span><span class="stat-lbl">⚪ Trắng</span></div>
+  `;
+
+  document.getElementById('score-bar').innerHTML = `
+    <div style="width:${counts.green/total*100}%;background:#16a34a;"></div>
+    <div style="width:${counts.yellow/total*100}%;background:#eab308;"></div>
+    <div style="width:${counts.red/total*100}%;background:#dc2626;"></div>
+    <div style="width:${counts.white/total*100}%;background:#cbd5e1;"></div>
   `;
 
   document.getElementById('score-days').innerHTML = days.map(d => {
@@ -559,44 +652,21 @@ function renderScoreHistory() {
   }).join('');
 }
 
-function initChecklist() {
-  const todayKey = 'trang_chk_' + new Date().toISOString().slice(0, 10);
-  const items = [
-    { id: 'water', label: '💧 Uống đủ 2.5 lít nước lọc' },
-    { id: 'steps', label: '🚶‍♀️ Đi đủ 5.000 – 10.000 bước (hoặc tập/bơi)' },
-    { id: 'protein', label: '🥩 Ưu tiên đủ đạm + nhiều rau (hạn chế sốt béo)' },
-    { id: 'fruit', label: '🍏 Ăn 1 phần hoa quả ít ngọt (ổi/táo/chuối)' },
-    { id: 'locket', label: '📸 Chụp bữa ăn up lên Locket trước khi ngủ' }
-  ];
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(todayKey) || '{}'); } catch (e) {}
-  const box = document.getElementById('daily-checklist');
-  box.innerHTML = items.map(it => `
-    <label class="chk-item">
-      <input type="checkbox" ${saved[it.id] ? 'checked' : ''} onchange="toggleChk('${todayKey}', '${it.id}', this.checked)">
-      <span>${it.label}</span>
-    </label>
-  `).join('');
-
-  const ta = document.getElementById('client-self-note');
-  const ns = document.getElementById('client-note-saved');
-  ta.value = localStorage.getItem('trang_self_note') || '';
-  ta.addEventListener('input', () => {
-    localStorage.setItem('trang_self_note', ta.value);
-    ns.textContent = 'Đã tự động lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
-  });
-}
-
-function toggleChk(key, id, checked) {
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
-  saved[id] = checked;
-  localStorage.setItem(key, JSON.stringify(saved));
+function renderWeightProgress() {
+  const hist = TRACKER_DATA.history || [];
+  const latest = hist[hist.length - 1] || { weight_kg: TRACKER_DATA.start_weight_kg, date: '-' };
+  document.getElementById('weight-progress').innerHTML = `
+    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px;">
+      <div style="font-size:14px;"><b>Cân nặng hiện tại:</b> <span style="font-size:18px;font-weight:800;color:#0f766e;">${latest.weight_kg} kg</span> → Mục tiêu: <b>${TRACKER_DATA.goal_weight_kg} kg</b></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Cập nhật gần nhất: ${latest.date} • Cân mỗi sáng Chủ Nhật (1 tuần/lần) • Đo 5 vòng mỗi 2 tuần</div>
+    </div>
+  `;
 }
 
 renderRestaurants();
+renderMealPrep();
 renderScoreHistory();
-initChecklist();
+renderWeightProgress();
 </script>
 </body>
 </html>
