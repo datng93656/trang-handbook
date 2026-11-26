@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cẩm Nang Giảm Mỡ & Ăn Uống - Đỗ Trang</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --brand: #0f766e;
+    --brand-light: #ccfbf1;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --yellow: #ca8a04;
+    --yellow-bg: #fef9c3;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    color: #fff;
+    padding: 14px 16px 0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+  }
+  .h-inner { max-width: 1120px; margin: 0 auto; }
+  .h-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .h-title { font-size: 18px; font-weight: 800; letter-spacing: 0.2px; }
+  .h-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: #e2e8f0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: #ffffff;
+    color: #0f766e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  main {
+    max-width: 1120px;
+    margin: 16px auto 0;
+    padding: 0 14px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 768px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .h-title { font-size: 21px; }
+  }
+  @media (min-width: 1024px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  .card h2, .card h3 { margin: 0 0 10px; color: #0f172a; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .kpi-val { font-size: 17px; font-weight: 800; color: var(--brand); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .f-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .f-btn.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .rest-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .rest-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background: #e2e8f0;
+  }
+  .rest-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+  .rest-zone {
+    display: inline-block;
+    background: var(--brand-light);
+    color: #115e59;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .rest-name { font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+  .rest-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .dish-box {
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    margin-bottom: 8px;
+  }
+  .dish-good { background: var(--green-bg); color: #14532d; }
+  .dish-avoid { background: var(--red-bg); color: #7f1d1d; }
+  .dish-box ul { margin: 4px 0 0; padding-left: 16px; }
+  .sauce-tip {
+    font-size: 12.5px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 10px;
+  }
+  .map-btn {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    background: #0f766e;
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .img-full { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
+  .pill-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dot-green { background: var(--green-bg); color: #166534; }
+  .dot-yellow { background: var(--yellow-bg); color: #854d0e; }
+  .dot-red { background: var(--red-bg); color: #991b1b; }
+  .dot-white { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .day-log {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .meal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 13px;
+  }
+  .meal-row:first-of-type { border-top: none; }
+  .chk-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chk-item input { width: 19px; height: 19px; accent-color: #0f766e; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .stat-num { font-size: 20px; display: block; }
+  .stat-lbl { font-size: 11px; }
+  table.clean { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.clean th, table.clean td { padding: 8px; border: 1px solid var(--border); text-align: left; }
+  table.clean th { background: #f8fafc; }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="h-title">✨ Cẩm Nang Giảm Mỡ &amp; Ăn Uống — Đỗ Trang</div>
+      <div class="h-badge">1m60 • 64kg → 50kg • Gọn Đùi, Bắp Tay &amp; Eo</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('diet', this)">🥗 Chế Độ Ăn</button>
+      <button class="tab-btn" onclick="showTab('eatout', this)">📍 Quán Ăn Ngoài</button>
+      <button class="tab-btn" onclick="showTab('menu7', this)">📅 Thực Đơn 7 Ngày</button>
+      <button class="tab-btn" onclick="showTab('schedule', this)">🏋️‍♀️ Lịch Tập</button>
+      <button class="tab-btn" onclick="showTab('tracker', this)">✅ Nhật Ký &amp; Tick</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: DIET & HAND PORTIONS -->
+  <section id="tab-diet" class="panel active">
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">1.350–1.500</div><div class="kpi-lbl">Kcal / ngày</div></div>
+      <div class="kpi"><div class="kpi-val">85–95g</div><div class="kpi-lbl">Đạm / ngày (Ưu tiên #1)</div></div>
+      <div class="kpi"><div class="kpi-val">2.5 Lít</div><div class="kpi-lbl">Nước lọc / ngày</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>📸 Quy Tắc Chia Đĩa &amp; Đo Bằng Bàn Tay</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Không cần cân tiểu ly — chỉ cần nhìn đĩa ăn và bàn tay:</p>
+        <img src="assets/high_protein_meal_guide.jpg" class="img-full" alt="Chia đĩa ăn giảm mỡ ưu tiên đạm">
+      </div>
+      <div class="card">
+        <h3>🥩 Nguyên Tắc Ăn Uống Dễ Giảm Mỡ Nhất</h3>
+        <ul style="font-size:13.5px;padding-left:18px;margin:0 0 14px;">
+          <li><b>Ưu tiên nhiều đạm:</b> 3–4 lòng bàn tay thịt/cá/tôm hoặc đổi sang <b>2–3 trứng luộc, đậu hũ</b> để không bị đầy bụng thịt.</li>
+          <li><b>Rau ăn trước tiên:</b> 2–3 đĩa rau xanh/ngày giúp no nhanh và giảm hấp thu mỡ.</li>
+          <li><b>Tinh bột thông minh:</b> Tập trung vào bữa trưa &amp; trước tập 1h (1 quả chuối / 1 khoai nhỏ). Tối giảm tinh bột, ăn nhạt, bỏ sốt bơ phô mai.</li>
+          <li><b>Chia nhỏ 4–5 bữa:</b> Nếu ăn nhiều 1 bữa bị tức bụng, chia nhỏ ra ăn nhẹ buổi chiều để tối đỡ thèm ăn bù.</li>
+        </ul>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;">
+          <h4 style="margin:0 0 6px;color:#166534;">🍎 Bữa Phụ &amp; Hoa Quả Ít Ngọt</h4>
+          <img src="assets/r_fruit_lowcal.jpg" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px;" alt="Hoa quả ít calo">
+          <div style="font-size:13px;color:#14532d;">
+            <b>Nên ăn buổi chiều (16h):</b> Ổi, táo, bưởi, thanh long, dưa chuột, cóc xanh, hoặc 1 quả chuối trước buổi tập.<br>
+            <b>Hạn chế:</b> Sầu riêng, xoài chín quá ngọt, mít, trà sữa, bánh ngọt.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EAT OUT RESTAURANTS -->
+  <section id="tab-eatout" class="panel">
+    <div class="card" style="margin-bottom:14px;">
+      <h2 style="font-size:17px;">📍 Bản Đồ Quán Ăn Ngoài Healthy &amp; Cách Gọi Món (Quanh Smart City – Mỹ Đình – Cầu Giấy)</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Đi ăn với bạn trai hay đặt ship về nhà đều có sẵn lựa chọn ngon, đủ đạm mà không lo phá cân:</p>
+      <input type="text" id="rest-search" class="search-input" placeholder="🔍 Tìm tên quán hoặc món (VD: cá hồi, lẩu hấp, ức gà, Vincom, Mỹ Đình)..." oninput="renderRestaurants()">
+      <div class="filter-bar">
+        <button class="f-btn active" onclick="setRestFilter('all', this)">Tất cả</button>
+        <button class="f-btn" onclick="setRestFilter('smart-city', this)">🏠 Nội khu &amp; Cổng Smart City</button>
+        <button class="f-btn" onclick="setRestFilter('vincom-date', this)">💑 Đi ăn với ny (Vincom)</button>
+        <button class="f-btn" onclick="setRestFilter('mydinh-caugiay', this)">🛵 Mỹ Đình • Mễ Trì • Cầu Giấy</button>
+      </div>
+    </div>
+    <div id="rest-grid" class="grid-3"></div>
+  </section>
+
+  <!-- TAB 3: 7-DAY MENU & LATE NIGHT SNACKS -->
+  <section id="tab-menu7" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>📅 Thực Đơn Mẫu 7 Ngày (Ưu Tiên Đạm)</h3>
+        <img src="assets/menu_7days_mobile.png" class="img-full" alt="Thực đơn 7 ngày">
+      </div>
+      <div class="card">
+        <h3>🌙 Cứu Đói Đêm (&lt; 100 kcal) &amp; Mẹo Đi Ăn Hàng</h3>
+        <img src="assets/snacks_late_night_mobile.png" class="img-full" alt="Món cứu đói đêm">
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: WORKOUT SCHEDULE -->
+  <section id="tab-schedule" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏋️‍♀️ Lịch Tập Cách Ngày Linh Hoạt (PT ↔ Cardio/Bơi)</h3>
+        <p style="font-size:13px;color:var(--muted);">Lịch xoay vòng theo ngày rảnh — nếu bận job đột xuất chỉ cần dời sang hôm sau, không sợ lệch nhịp:</p>
+        <table class="clean">
+          <thead>
+            <tr><th>Nhịp ngày</th><th>Hoạt động chính</th><th>Mục tiêu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Ngày A</b></td><td>Tập tạ cùng PT (tầm 20:00)</td><td>Siết Mông – Đùi – Lưng – Tay sau</td></tr>
+            <tr><td><b>Ngày B</b></td><td>Tự Cardio nhẹ hoặc Bơi tầng 20</td><td>Đi bộ dốc 30–40p / Đạp xe / Bơi 30–40p</td></tr>
+            <tr><td><b>Ngày C</b></td><td>Tập tạ cùng PT (tầm 20:00)</td><td>Xoay vòng nhóm cơ khác (cách 48h hồi cơ)</td></tr>
+            <tr><td><b>Mỗi ngày</b></td><td>Vận động nền (NEAT)</td><td>Duy trì <b>5.000 – 10.000 bước/ngày</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>📏 Lịch Cân &amp; Đo Số Đo Chuẩn (Tránh Stress Cân Nặng)</h3>
+        <ul style="font-size:13.5px;padding-left:18px;margin:0;">
+          <li><b>Cân nặng (1 tuần/lần):</b> Sáng Chủ Nhật ngay sau khi ngủ dậy, đi vệ sinh xong, chưa ăn uống. Không cân hằng ngày vì nước/đến kỳ làm cân dao động 0.5–1kg.</li>
+          <li><b>Đo 5 vòng + Chụp ảnh (2 tuần/lần):</b> Đo Eo nhỏ nhất, Bụng ngang rốn, Mông nở nhất, Đùi và Bắp tay + chụp 1 tấm cùng bộ đồ &amp; ánh sáng để so sánh độ gọn.</li>
+          <li><b>Trước buổi tập tối (`19:00`):</b> Bắt buộc ăn nhẹ 1 quả chuối hoặc 1 củ khoai nhỏ để đủ lực đẩy tạ, tránh tụt đường huyết.</li>
+          <li><b>Bơi mùa đông:</b> Nếu bơi bể tầng 20 những hôm có gió lạnh, chuẩn bị đồ bơi giữ nhiệt dài tay để tránh cảm lạnh.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: LOCKET SCORE HISTORY & DAILY CHECKLIST -->
+  <section id="tab-tracker" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>📊 Nhật Ký Bữa Ăn Locket (Xanh • Vàng • Đỏ • Trắng)</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
+          Cập nhật tự động lúc 21:00 hằng ngày (tính từ 24/11 • Ngày 3 bữa chính + hoa quả):
+          <b id="locket-updated"></b>
+        </p>
+        <div class="filter-bar">
+          <button class="f-btn active" onclick="setScoreWindow(7, this)">7 ngày</button>
+          <button class="f-btn" onclick="setScoreWindow(14, this)">14 ngày</button>
+          <button class="f-btn" onclick="setScoreWindow(21, this)">21 ngày (3 tuần)</button>
+          <button class="f-btn" onclick="setScoreWindow(999, this)">Tất cả</button>
+        </div>
+        <div class="stat-grid" id="score-stats"></div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          🟢 Chuẩn Healthy &nbsp;•&nbsp; 🟡 Tạm ổn &nbsp;•&nbsp; 🔴 Ăn bậy/muộn &nbsp;•&nbsp; ⚪ Chưa up Locket
+        </div>
+        <div id="score-days"></div>
+      </div>
+
+      <div class="card">
+        <h3>✅ Tick Mục Tiêu Hôm Nay (Tự Lưu Trên Máy)</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">Chị tích chọn mỗi tối trước khi đi ngủ — dữ liệu tự lưu trên trình duyệt của chị:</p>
+        <div id="daily-checklist"></div>
+        <div style="margin-top:14px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <label for="client-self-note" style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">📝 Ghi chú riêng hôm nay (cân nặng, cảm giác cơ thể):</label>
+          <textarea id="client-self-note" rows="3" placeholder="VD: Hôm nay ăn đủ đạm, đi được 8.200 bước..." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;"></textarea>
+          <div id="client-note-saved" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const RESTAURANTS = [{"id": "tiem-may-gs1", "name": "Tiệm Mây - Cơm Gạo Lứt & Salad", "zone": "smart-city", "zone_label": "Nội khu Smart City", "address": "Tòa GS1, Vinhomes Smart City, Tây Mỗ, Nam Từ Liêm, Hà Nội", "distance": "~500m từ Lumiere (đi bộ / ship 5 phút)", "price_range": "55.000đ – 85.000đ", "image": "assets/01_ga_ap_chao_rau.jpg", "maps_query": "Tiem May Com Gao Lut GS1 Vinhomes Smart City", "good_dishes": ["Cơm gạo lứt ức gà áp chảo", "Salad gà nướng / trứng luộc", "Sữa hạt không đường (ít béo)"], "avoid_dishes": ["Trà sữa / đồ uống nhiều đường", "Các món chiên giòn / rưới đẫm sốt mayonnaise"], "sauce_tip": "Xin để sốt riêng, chỉ chấm nhẹ hoặc chan 1/2 gói sốt."}, {"id": "mr-eco-cau-coc", "name": "Mr.Eco Cơm Gạo Lứt & Salad Healthy", "zone": "smart-city", "zone_label": "Sát cổng Smart City", "address": "Số 72–74 Ngõ 67 Đường Cầu Cốc, Tây Mỗ, Nam Từ Liêm, Hà Nội", "distance": "~1.2km từ Lumiere (ship 8–10 phút)", "price_range": "50.000đ – 95.000đ", "image": "assets/03_trung_salad_bo.jpg", "maps_query": "Mr Eco Com Gao Lut 72 Ngo 67 Cau Coc Tay Mo", "good_dishes": ["Salad bò áp chảo / Salad cá hồi xông khói", "Cơm gạo lứt ức gà xé / áp chảo", "Salad organic giảm cân"], "avoid_dishes": ["Đùi gà chiên / sốt kem béo", "Bún trộn thêm nhiều tóp mỡ/đậu phộng"], "sauce_tip": "Ưu tiên sốt dầu giấm hoặc chanh leo ít ngọt, bỏ qua sốt phô mai."}, {"id": "long-wang-vincom", "name": "Long Wang - Lẩu Hấp Thủy Nhiệt", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 1, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere (đi bộ / xe 3 phút)", "price_range": "250.000đ – 380.000đ/người", "image": "assets/r_hotpot_steamed.jpg", "maps_query": "Long Wang Vincom Mega Mall Smart City", "good_dishes": ["Tôm sú, mực, cá phi lê hấp thủy nhiệt (0 dầu mỡ)", "Thịt bò thăn hấp + rau cải, nấm các loại", "Cháo hải sản dưới đáy nồi ăn nhẹ 1/2 bát"], "avoid_dishes": ["Há cảo chiên / bánh bao chiên", "Chấm quá nhiều sốt sa tế dầu hoặc ăn khuya quá muộn"], "sauce_tip": "Pha nước chấm xì dầu + chanh + ớt + tỏi, hạn chế sốt vừng béo."}, {"id": "hachidori-vincom", "name": "Hachidori - Ẩm Thực Nhật Bản", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere", "price_range": "180.000đ – 350.000đ/người", "image": "assets/r_sashimi.jpg", "maps_query": "Hachidori Vincom Mega Mall Smart City", "good_dishes": ["Sashimi cá hồi, cá ngừ tươi (siêu giàu đạm & Omega-3)", "Salad rong biển / Salad cá hồi tươi", "Lẩu Nhật thanh (nhúng thịt bò nạc & nấm rau)"], "avoid_dishes": ["Tempura chiên giòn / Gà chiên Karaage", "Sushi cuộn rưới đẫm sốt mayo béo hoặc cơm lươn nhiều cơm"], "sauce_tip": "Chấm nước tương Nhật + wasabi, tránh sốt mayonnaise cay."}, {"id": "thai-market-express", "name": "Thai Market / Thai Express (Vincom)", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 1 (Thai Market) & Tầng 3 (Thai Express), Vincom Smart City", "distance": "~800m từ Lumiere", "price_range": "150.000đ – 280.000đ/người", "image": "assets/r_thai_salad.jpg", "maps_query": "Thai Market Vincom Mega Mall Smart City", "good_dishes": ["Gỏi cá hồi Thái / Gỏi miến hải sản (gọi ít đường)", "Tháp sườn cay thanh (lọc ăn phần thịt nạc)", "Rau cải xào ít dầu + Tôm hấp/nướng"], "avoid_dishes": ["Pad Thai nhiều dầu & đường, Cơm chiên dứa", "Cà ri xanh/đỏ nước cốt dừa béo, Trà sữa Thái"], "sauce_tip": "Ăn tối ở đây nhớ không gọi thêm cơm trắng, nước canh sườn uống vừa phải để đỡ mặn."}, {"id": "king-bbq-guigui", "name": "King BBQ / Gui Gui / Jeonbok (Nướng Hàn)", "zone": "vincom-date", "zone_label": "Đi ăn với ny • Vincom Smart City", "address": "Tầng 3, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere", "price_range": "250.000đ – 420.000đ/người", "image": "assets/r_bbq_lean.jpg", "maps_query": "King BBQ Vincom Mega Mall Smart City", "good_dishes": ["Thăn bò, nạc vai bò nướng không sốt ngọt", "Tôm, mực nướng + cuốn thật nhiều xà lách, lá kê nhíp, kim chi", "Dưa chuột, panchan rau củ ăn trước cho nhanh no"], "avoid_dishes": ["Ba chỉ heo mỡ, nầm nướng chảo bơ/phô mai chảy", "Cơm trộn bibimbap, tokbokki, nước ngọt có gas"], "sauce_tip": "Gọi Coca Zero / trà đá; chấm muối tiêu chanh hoặc ít ssamjang thay vì sốt phô mai."}, {"id": "kombo-vincom", "name": "Cơm Niêu KOMBO (Khi đi ăn cùng bạn/gia đình)", "zone": "vincom-date", "zone_label": "Vincom Smart City", "address": "Tầng L3, Vincom Mega Mall Smart City, Tây Mỗ, Nam Từ Liêm", "distance": "~800m từ Lumiere", "price_range": "80.000đ – 140.000đ/người", "image": "assets/02_uc_ga_bong_cai.jpg", "maps_query": "Kombo Vincom Mega Mall Smart City", "good_dishes": ["Salad gà sốt chanh leo / Salad nhiệt đới", "Thịt bò / gà sốt tiêu đen (ăn kèm nhiều rau, chỉ ăn 1/2 phần cơm cháy)"], "avoid_dishes": ["Ăn hết 1 niêu cơm cháy giòn ngập dầu + thịt sốt ngọt"], "sauce_tip": "Chủ động để lại 1/2 phần cơm niêu, gọi thêm 1 đĩa salad ăn trước."}, {"id": "bread-factory-skylake", "name": "Bread Factory Skylake (Poke Bowl)", "zone": "mydinh-caugiay", "zone_label": "Mỹ Đình • Ship 15–20p", "address": "Tòa Vinhomes Skylake, Phạm Hùng, Mỹ Đình, Nam Từ Liêm", "distance": "~5.5km từ Lumiere (15p qua Đại lộ Thăng Long)", "price_range": "95.000đ – 160.000đ", "image": "assets/r_poke_bowl.jpg", "maps_query": "Bread Factory Vinhomes Skylake Pham Hung", "good_dishes": ["Poke Bowl cá hồi / cá ngừ tươi + rau củ", "Salad ức gà + trứng + bánh mì nguyên cám ít bơ"], "avoid_dishes": ["Bánh ngọt kem bơ, croissant nhiều bơ đường"], "sauce_tip": "Chọn đế 1/2 salad + 1/2 gạo lứt (hoặc full salad vào buổi tối)."}, {"id": "eatclean-do-duc-duc", "name": "Cơm Gạo Lứt Eatclean & Healthy Nam Từ Liêm", "zone": "mydinh-caugiay", "zone_label": "Mễ Trì • Ship 15p", "address": "82 Ngõ 32 Đỗ Đức Dục, Mễ Trì, Nam Từ Liêm, Hà Nội", "distance": "~4.5km từ Lumiere", "price_range": "45.000đ – 75.000đ", "image": "assets/06_com_gao_lut_ga.jpg", "maps_query": "82 Ngo 32 Do Duc Duc Me Tri Nam Tu Liem", "good_dishes": ["Suất cơm gạo lứt ức gà áp chảo + rau luộc", "Thịt bò/thịt nạc luộc + củ quả hấp"], "avoid_dishes": ["Món chiên rán hoặc gọi thêm cơm trắng"], "sauce_tip": "Dùng kèm muối vừng ít hoặc nước mắm tỏi ớt nhạt."}, {"id": "bep-nha-bul", "name": "Bếp Nhà Bul – Cơm Lứt, Bún Lứt & Salad", "zone": "mydinh-caugiay", "zone_label": "Cầu Giấy • Ship 20–25p", "address": "Số 11 Ngách 260/69 Cầu Giấy (hoặc Ngõ 32 Chùa Hà), Cầu Giấy", "distance": "~8km từ Lumiere", "price_range": "55.000đ – 89.000đ", "image": "assets/r_wrap_chicken.jpg", "maps_query": "Bep Nha Bul 260 Cau Giay Ha Noi", "good_dishes": ["Bún gạo lứt trộn ức gà / bò + rau sống", "Cơm gạo lứt ức gà nướng tiêu đen / sốt teriyaki nhạt", "Salad gà xé rau tươi"], "avoid_dishes": ["Đồ ăn vặt ngọt kèm theo đơn"], "sauce_tip": "Món bún lứt trộn rất dễ ăn vào hôm chán cơm, nhớ xin ít sốt."}, {"id": "cela-healthy", "name": "Cela Healthy Fastfood (Chuỗi nổi tiếng Threads)", "zone": "mydinh-caugiay", "zone_label": "Thanh Xuân / Đống Đa • Ship 20–25p", "address": "71 Ngụy Như Kon Tum, Thanh Xuân & 32 Thái Thịnh, Đống Đa", "distance": "~7.5km từ Lumiere", "price_range": "65.000đ – 115.000đ", "image": "assets/r_wrap_chicken.jpg", "maps_query": "Cela Healthy Fastfood 71 Nguy Nhu Kon Tum", "good_dishes": ["Pomelo Chicken Wrap (cuộn ức gà bưởi)", "Cela Signature Salad (có bơ tươi, trứng cút lòng đào)", "Cơm gạo lứt có tính sẵn bảng Calo"], "avoid_dishes": ["Gọi thêm quá nhiều bánh chuối / đồ tráng miệng ngọt"], "sauce_tip": "Thương hiệu có bảng calo sẵn từng món — rất tiện để giữ mức 350–450 kcal/bữa."}];
+const LOCKET_DATA = {"updated_at": "2026-11-26 21:05", "days": [{"date": "2026-11-24", "label": "Thứ 3 (24/11)", "meals": {"morning": {"status": "white", "time": "-", "note": "Chưa up Locket (mới kết bạn lúc tối)"}, "lunch": {"status": "white", "time": "-", "note": "Chưa up Locket"}, "dinner": {"status": "red", "time": "23:07", "note": "Nướng chảo bơ, phô mai, thịt/nầm + nước ngọt (có gọi đĩa rau dưa chuột)"}}, "fruit_snack": {"status": "white", "note": "Chưa thấy"}}, {"date": "2026-11-25", "label": "Thứ 4 (25/11)", "meals": {"morning": {"status": "white", "time": "-", "note": "Chưa up Locket (thường nhịn sáng)"}, "lunch": {"status": "green", "time": "13:03", "note": "4 trứng luộc (2 người) + cải thảo & nấm luộc siêu chuẩn"}, "dinner": {"status": "red", "time": "20:54", "note": "2 đĩa chim quay + đĩa nem chua rán tẩm bột chiên giòn"}}, "fruit_snack": {"status": "green", "note": "13:03 ăn cóc xanh ít calo"}}, {"date": "2026-11-26", "label": "Thứ 5 (26/11)", "meals": {"morning": {"status": "white", "time": "-", "note": "Chưa up Locket"}, "lunch": {"status": "white", "time": "-", "note": "Chưa up Locket"}, "dinner": {"status": "green", "time": "20:01", "note": "Gỏi cá hồi + sườn hầm thanh + rau cải xào (không cơm, không đồ chiên)"}}, "fruit_snack": {"status": "white", "note": "Chưa thấy ảnh hoa quả"}}]};
+
+let curZone = 'all';
+let curWindow = 7;
+
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setRestFilter(zone, btn) {
+  curZone = zone;
+  document.querySelectorAll('#tab-eatout .f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRestaurants();
+}
+
+function renderRestaurants() {
+  const q = (document.getElementById('rest-search').value || '').trim().toLowerCase();
+  const list = RESTAURANTS.filter(r => {
+    if (curZone !== 'all' && r.zone !== curZone) return false;
+    if (!q) return true;
+    const hay = [r.name, r.address, r.zone_label, ...r.good_dishes, ...r.avoid_dishes, r.sauce_tip].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  const grid = document.getElementById('rest-grid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="card">Không tìm thấy quán phù hợp từ khóa này. Thử gõ tên món như "cá hồi", "ức gà", "Vincom"...</div>';
+    return;
+  }
+  grid.innerHTML = list.map(r => `
+    <div class="rest-card">
+      <img class="rest-img" src="${r.image}" alt="${r.name}">
+      <div class="rest-body">
+        <div><span class="rest-zone">${r.zone_label}</span></div>
+        <h3 class="rest-name">${r.name}</h3>
+        <div class="rest-meta">
+          📍 ${r.address}<br>
+          📏 <b>${r.distance}</b> &nbsp;•&nbsp; 💰 ${r.price_range}
+        </div>
+        <div class="dish-box dish-good">
+          <b>🟢 MÓN NÊN GỌI:</b>
+          <ul>${r.good_dishes.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div class="dish-box dish-avoid">
+          <b>🔴 MÓN CẦN NÉ:</b>
+          <ul>${r.avoid_dishes.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div class="sauce-tip">💡 <b>Mẹo sốt/chấm:</b> ${r.sauce_tip}</div>
+        <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.maps_query)}">🗺️ Mở Google Maps Chỉ Đường</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function statusBadge(st) {
+  const map = {
+    green: ['dot-green', '🟢 Xanh'],
+    yellow: ['dot-yellow', '🟡 Vàng'],
+    red: ['dot-red', '🔴 Đỏ'],
+    white: ['dot-white', '⚪ Chưa up']
+  };
+  const item = map[st] || map.white;
+  return `<span class="pill-dot ${item[0]}">${item[1]}</span>`;
+}
+
+function setScoreWindow(days, btn) {
+  curWindow = days;
+  document.querySelectorAll('#tab-tracker .f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderScoreHistory();
+}
+
+function renderScoreHistory() {
+  document.getElementById('locket-updated').textContent = LOCKET_DATA.updated_at ? `(Cập nhật: ${LOCKET_DATA.updated_at})` : '';
+  const allDays = [...(LOCKET_DATA.days || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const days = curWindow >= 999 ? allDays : allDays.slice(0, curWindow);
+
+  const counts = { green: 0, yellow: 0, red: 0, white: 0 };
+  days.forEach(d => {
+    ['morning', 'lunch', 'dinner'].forEach(k => {
+      const st = (d.meals && d.meals[k] && d.meals[k].status) || 'white';
+      counts[st] = (counts[st] || 0) + 1;
+    });
+  });
+
+  document.getElementById('score-stats').innerHTML = `
+    <div class="stat-box dot-green"><span class="stat-num">${counts.green}</span><span class="stat-lbl">🟢 Xanh</span></div>
+    <div class="stat-box dot-yellow"><span class="stat-num">${counts.yellow}</span><span class="stat-lbl">🟡 Vàng</span></div>
+    <div class="stat-box dot-red"><span class="stat-num">${counts.red}</span><span class="stat-lbl">🔴 Đỏ</span></div>
+    <div class="stat-box dot-white"><span class="stat-num">${counts.white}</span><span class="stat-lbl">⚪ Trắng</span></div>
+  `;
+
+  document.getElementById('score-days').innerHTML = days.map(d => {
+    const m = d.meals || {};
+    const f = d.fruit_snack || { status: 'white', note: 'Chưa thấy' };
+    return `
+      <div class="day-log">
+        <div style="font-weight:800;font-size:14px;margin-bottom:6px;color:#0f766e;">📅 ${d.label}</div>
+        <div class="meal-row">
+          <div><b>☀️ Sáng</b> ${m.morning && m.morning.time !== '-' ? '(' + m.morning.time + ')' : ''}<br><span style="color:var(--muted);font-size:12px;">${(m.morning && m.morning.note) || ''}</span></div>
+          <div>${statusBadge(m.morning && m.morning.status)}</div>
+        </div>
+        <div class="meal-row">
+          <div><b>🌤️ Trưa</b> ${m.lunch && m.lunch.time !== '-' ? '(' + m.lunch.time + ')' : ''}<br><span style="color:var(--muted);font-size:12px;">${(m.lunch && m.lunch.note) || ''}</span></div>
+          <div>${statusBadge(m.lunch && m.lunch.status)}</div>
+        </div>
+        <div class="meal-row">
+          <div><b>🌙 Tối</b> ${m.dinner && m.dinner.time !== '-' ? '(' + m.dinner.time + ')' : ''}<br><span style="color:var(--muted);font-size:12px;">${(m.dinner && m.dinner.note) || ''}</span></div>
+          <div>${statusBadge(m.dinner && m.dinner.status)}</div>
+        </div>
+        <div class="meal-row">
+          <div><b>🍎 Hoa quả / Phụ</b><br><span style="color:var(--muted);font-size:12px;">${f.note || ''}</span></div>
+          <div>${statusBadge(f.status)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function initChecklist() {
+  const todayKey = 'trang_chk_' + new Date().toISOString().slice(0, 10);
+  const items = [
+    { id: 'water', label: '💧 Uống đủ 2.5 lít nước lọc' },
+    { id: 'steps', label: '🚶‍♀️ Đi đủ 5.000 – 10.000 bước (hoặc tập/bơi)' },
+    { id: 'protein', label: '🥩 Ưu tiên đủ đạm + nhiều rau (hạn chế sốt béo)' },
+    { id: 'fruit', label: '🍏 Ăn 1 phần hoa quả ít ngọt (ổi/táo/chuối)' },
+    { id: 'locket', label: '📸 Chụp bữa ăn up lên Locket trước khi ngủ' }
+  ];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(todayKey) || '{}'); } catch (e) {}
+  const box = document.getElementById('daily-checklist');
+  box.innerHTML = items.map(it => `
+    <label class="chk-item">
+      <input type="checkbox" ${saved[it.id] ? 'checked' : ''} onchange="toggleChk('${todayKey}', '${it.id}', this.checked)">
+      <span>${it.label}</span>
+    </label>
+  `).join('');
+
+  const ta = document.getElementById('client-self-note');
+  const ns = document.getElementById('client-note-saved');
+  ta.value = localStorage.getItem('trang_self_note') || '';
+  ta.addEventListener('input', () => {
+    localStorage.setItem('trang_self_note', ta.value);
+    ns.textContent = 'Đã tự động lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
+  });
+}
+
+function toggleChk(key, id, checked) {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  saved[id] = checked;
+  localStorage.setItem(key, JSON.stringify(saved));
+}
+
+renderRestaurants();
+renderScoreHistory();
+initChecklist();
+</script>
+</body>
+</html>
