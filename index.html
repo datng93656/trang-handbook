@@ -222,6 +222,58 @@
     font-weight: 700;
   }
   .img-full { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
+  .portion-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 560px) and (max-width: 767px), (min-width: 1060px) {
+    .portion-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .portion-card {
+    margin: 0;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .portion-head {
+    background: #0f766e;
+    color: #fff;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .portion-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .portion-labels {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .p-tag {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .p-veg { background: var(--green-bg); color: #14532d; }
+  .p-pro { background: #ffedd5; color: #9a3412; }
+  .p-carb { background: var(--yellow-bg); color: #713f12; }
   .mp-card {
     background: #fff;
     border: 1px solid var(--border);
@@ -313,7 +365,26 @@
     <div class="grid-2">
       <div class="card">
         <h3>🍽️ Quy Tắc Chia Đĩa &amp; Chén/Bát (Không Cần Cân Tiểu Ly)</h3>
-        <img src="assets/plate_bowl_only_guide.jpg" class="img-full" style="margin-bottom:12px;" alt="Chia đĩa và chén bát giảm mỡ">
+        <div class="portion-grid">
+          <figure class="portion-card">
+            <div class="portion-head">🍽️ Cách 1: Chia Đĩa Tròn (1 Đĩa Gọn)</div>
+            <img src="assets/guide_round_plate.png" class="portion-img" alt="Quy tắc chia đĩa tròn: 1/2 rau xanh củ quả luộc, 1/3 đạm nạc, 1/6 tinh bột chậm">
+            <figcaption class="portion-labels">
+              <div class="p-tag p-veg"><span>🥦</span><span><b>1/2 Đĩa:</b> Rau xanh &amp; củ quả luộc</span></div>
+              <div class="p-tag p-pro"><span>🥩</span><span><b>1/3 Đĩa:</b> Đạm nạc (ức gà / bò / tôm / trứng)</span></div>
+              <div class="p-tag p-carb"><span>🍠</span><span><b>1/6 Đĩa:</b> Tinh bột chậm (khoai lang / cơm lứt)</span></div>
+            </figcaption>
+          </figure>
+          <figure class="portion-card">
+            <div class="portion-head">🥣 Cách 2: Chia Bát Con Việt Nam</div>
+            <img src="assets/guide_vn_bowls.png" class="portion-img" alt="Quy tắc chia bộ bát con Việt Nam: 1 bát đầy đạm, 1/2 đến 2/3 bát cơm lứt khoai, 2 bát rau canh thanh">
+            <figcaption class="portion-labels">
+              <div class="p-tag p-pro"><span>🥩</span><span><b>1 Bát con đầy:</b> Đạm (thịt / cá / 2–3 trứng)</span></div>
+              <div class="p-tag p-carb"><span>🍚</span><span><b>1/2 – 2/3 Bát con:</b> Cơm lứt hoặc khoai lang</span></div>
+              <div class="p-tag p-veg"><span>🥬</span><span><b>2 Bát con:</b> Rau luộc &amp; canh thanh</span></div>
+            </figcaption>
+          </figure>
+        </div>
         <table class="clean">
           <thead><tr><th>Nhóm chất</th><th>Định lượng theo Đĩa / Chén Bát</th><th>Số phần/ngày</th></tr></thead>
           <tbody>
