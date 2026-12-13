@@ -1,8 +1,11 @@
 {
+  "id": "./",
   "name": "Cẩm Nang Giảm Mỡ — Đỗ Trang",
   "short_name": "Đỗ Trang",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#0f766e",
   "background_color": "#f1f5f9",
   "icons": [
